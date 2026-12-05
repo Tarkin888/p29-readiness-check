@@ -51,6 +51,13 @@ All colors MUST be HSL.
     --maturity-managed: 142 71% 45%;     /* Green 500 */
     --maturity-optimised: 142 76% 36%;   /* Dark Green 700 */
 
+    /* Accessible maturity text shades; brighter tones remain on rings and bars. */
+    --maturity-initial-text: 0.00000000 73.70892019% 41.76470588%;
+    --maturity-developing-text: 17.47252747 88.34951456% 40.39215686%;
+    --maturity-defined-text: 25.96491228 90.47619048% 37.05882353%;
+    --maturity-managed-text: 142.42990654 71.81208054% 29.21568627%;
+    --maturity-optimised-text: 142.78481013 64.22764228% 24.11764706%;
+
     /* Semantic Colors */
     --success: 142 71% 45%;
     --warning: 45 93% 47%;
@@ -140,6 +147,37 @@ All colors MUST be HSL.
 }
 
 @layer utilities {
+  .text-maturity-initial-accessible {
+    color: hsl(var(--maturity-initial-text));
+  }
+  .bg-maturity-initial-tint {
+    background-color: hsl(var(--maturity-initial) / 0.03);
+  }
+  .text-maturity-developing-accessible {
+    color: hsl(var(--maturity-developing-text));
+  }
+  .bg-maturity-developing-tint {
+    background-color: hsl(var(--maturity-developing) / 0.03);
+  }
+  .text-maturity-defined-accessible {
+    color: hsl(var(--maturity-defined-text));
+  }
+  .bg-maturity-defined-tint {
+    background-color: hsl(var(--maturity-defined) / 0.03);
+  }
+  .text-maturity-managed-accessible {
+    color: hsl(var(--maturity-managed-text));
+  }
+  .bg-maturity-managed-tint {
+    background-color: hsl(var(--maturity-managed) / 0.03);
+  }
+  .text-maturity-optimised-accessible {
+    color: hsl(var(--maturity-optimised-text));
+  }
+  .bg-maturity-optimised-tint {
+    background-color: hsl(var(--maturity-optimised) / 0.03);
+  }
+
   .gradient-hero {
     background: var(--gradient-hero);
   }

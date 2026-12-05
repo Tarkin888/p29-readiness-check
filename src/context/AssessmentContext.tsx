@@ -8,6 +8,7 @@ export interface CompanyProfile {
   currentMaturity: string;
   email: string;
   phone?: string;
+  financialYearEnd?: string;
 }
 
 export interface AssessmentAnswers {

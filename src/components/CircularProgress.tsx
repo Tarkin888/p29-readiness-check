@@ -6,6 +6,8 @@ interface CircularProgressProps {
   color: string;
   maturityLevel: string;
   description: string;
+  textColorClass?: string;
+  badgeClass?: string;
 }
 
 export const CircularProgress = ({ 
@@ -13,7 +15,9 @@ export const CircularProgress = ({
   size = 200, 
   color, 
   maturityLevel,
-  description 
+  description,
+  textColorClass = 'text-foreground',
+  badgeClass = 'bg-secondary'
 }: CircularProgressProps) => {
   const [animatedPercentage, setAnimatedPercentage] = useState(0);
   
@@ -59,13 +63,13 @@ export const CircularProgress = ({
         
         {/* Center content */}
         <div className="absolute inset-0 flex flex-col items-center justify-center">
-          <div className="text-5xl font-bold" style={{ color }}>{Math.round(percentage)}%</div>
+          <div className={`text-5xl font-bold ${textColorClass}`}>{Math.round(percentage)}%</div>
           <div className="text-lg font-semibold mt-2">{maturityLevel}</div>
         </div>
       </div>
       
-      <div className="mt-4 px-4 py-2 rounded-full" style={{ backgroundColor: color, opacity: 0.2 }}>
-        <span className="text-sm font-semibold" style={{ color }}>{description}</span>
+      <div className={`mt-4 max-w-full px-4 py-2 rounded-full text-center ${badgeClass}`}>
+        <span className={`text-base font-semibold ${textColorClass}`}>{description}</span>
       </div>
     </div>
   );

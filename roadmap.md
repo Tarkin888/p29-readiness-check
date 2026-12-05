@@ -1,4 +1,7 @@
 # Content update
+- [x] Update results summary, next steps, priorities, calls to action and disclaimer without changing scores.
+- [x] Replace reporting dates with the year-end timeline and remove countdown logic.
+- [x] Verify maturity contrast, priority rules, timeline rules and results on desktop and mobile.
 - [x] Replace the 25 questions and add the five sourced Why this matters panels.
 - [x] Clear saved answers without a valid current option while retaining valid progress.
 - [x] Test question structure, scoring, saved-answer validation and the full assessment flow.
