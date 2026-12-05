@@ -63,6 +63,8 @@ All colors MUST be HSL.
     --warning: 45 93% 47%;
     --error: 0 72% 51%;
     --info: 217 91% 60%;
+    --demo-banner: 45 93% 47%;
+    --demo-banner-foreground: 235 57% 19%;
 
     /* Protecht-specific Design Tokens */
     --gradient-hero: linear-gradient(135deg, hsl(227 52% 89% / 0.4), hsl(217 100% 50% / 0.05));

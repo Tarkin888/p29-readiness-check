@@ -7,6 +7,19 @@ export const LEAD_SUBMISSION_KEY = 'p29_lead_submitted_assessment_id';
 export const hasCompletedAssessment = (answers: AssessmentState['answers']): boolean =>
   sections.every(section => section.questions.every(question => answers[question.id] !== undefined));
 
+export const getFirstIncompleteSection = (answers: AssessmentState['answers']): number | null => {
+  const incomplete = sections.find(section =>
+    section.questions.some(question => answers[question.id] === undefined),
+  );
+  return incomplete ? incomplete.id : null;
+};
+
+export const getResumeDestination = (state: AssessmentState): string => {
+  if (!state.companyProfile) return '/assessment/profile';
+  if (hasCompletedAssessment(state.answers)) return '/results';
+  return `/assessment/section/${state.currentSection}`;
+};
+
 export const shouldSubmitLead = (
   answers: AssessmentState['answers'],
   assessmentId: string,

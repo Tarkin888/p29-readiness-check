@@ -61,7 +61,7 @@ const AssessmentSection = () => {
           <div className="flex items-center justify-between mb-4">
             <div>
               <p className="text-sm font-semibold text-primary mb-2">Section {sectionNumber} of 5</p>
-              <h1 className="text-3xl font-bold">{section.name}</h1>
+              <h1 className="text-2xl sm:text-3xl font-bold">{section.name}</h1>
             </div>
             <Button 
               variant="outline" 
@@ -93,23 +93,25 @@ const AssessmentSection = () => {
           ))}
         </div>
 
-        <div className="flex items-center justify-between pt-6 border-t">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center sm:justify-between gap-3 pt-6 border-t">
           <Button 
             variant="outline" 
             onClick={handlePrevious}
             size="lg"
+            className="w-full sm:w-auto"
           >
-            <ArrowLeft className="mr-2 w-5 h-5" />
-            Previous
+            <ArrowLeft className="w-5 h-5 shrink-0" aria-hidden="true" />
+            <span>Previous</span>
           </Button>
           
           <Button 
             onClick={handleNext}
             disabled={!isComplete}
             size="lg"
+            className="w-full sm:w-auto"
           >
-            {sectionNumber === 5 ? 'View Results' : 'Next Section'}
-            <ArrowRight className="ml-2 w-5 h-5" />
+            <span>{sectionNumber === 5 ? 'View Results' : 'Next Section'}</span>
+            <ArrowRight className="w-5 h-5 shrink-0" aria-hidden="true" />
           </Button>
         </div>
 

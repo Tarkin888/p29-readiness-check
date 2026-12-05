@@ -19,3 +19,9 @@
 - [x] Add year-end, job title and consent fields to the saved company profile.
 - [x] Submit once on completed results and replace the report modal with a browser-generated PDF.
 - [x] Replace the privacy policy and verify storage, notification, download and unchanged scoring.
+
+# Navigation, demo results, accessibility and mobile polish
+- [x] Guard incomplete results redirects, route completed resume to results, fix About navigation and remove unused dialogs.
+- [x] Rebuild /demo-results from the shared results dashboard with fixed 65% sample data and no lead submission.
+- [x] Fix contrast, route titles, shield favicon, social titles, About Ltd wording, trust strip and mobile layout.
+- [x] Verify tests, build log and browser checks across desktop (1024px/1280px) and mobile (375px).

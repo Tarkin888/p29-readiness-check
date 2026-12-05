@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { AssessmentProvider } from "./context/AssessmentContext";
 import { ScrollToTop } from "./components/ScrollToTop";
+import { RouteTitle } from "./components/RouteTitle";
 import Landing from "./pages/Landing";
 import CompanyProfile from "./pages/CompanyProfile";
 import AssessmentSection from "./pages/AssessmentSection";
@@ -22,8 +23,9 @@ const App = () => (
       <AssessmentProvider>
         <Toaster />
         <Sonner />
-        <BrowserRouter>
+        <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
           <ScrollToTop />
+          <RouteTitle />
           <Routes>
             <Route path="/" element={<Landing />} />
             <Route path="/assessment/profile" element={<CompanyProfile />} />

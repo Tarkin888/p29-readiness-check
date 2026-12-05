@@ -61,7 +61,7 @@ export const ProgressBar = () => {
             Profile
           </button>
           {state.companyProfile && (
-            <CheckCircle2 className="w-4 h-4 text-success" />
+            <CheckCircle2 className="w-4 h-4 text-maturity-managed-accessible" aria-hidden="true" />
           )}
           
           {sections.map((section) => {
@@ -77,15 +77,15 @@ export const ProgressBar = () => {
                   disabled={!isAccessible}
                   className={`text-xs font-medium transition-colors ${
                     isCurrent ? 'text-primary font-semibold' : 
-                    isComplete ? 'text-success hover:text-success/80 hover:underline cursor-pointer' : 
+                    isComplete ? 'text-maturity-managed-accessible hover:text-primary hover:underline cursor-pointer' : 
                     isAccessible ? 'text-muted-foreground hover:text-primary hover:underline cursor-pointer' :
-                    'text-muted-foreground/50 cursor-not-allowed'
+                    'text-muted-foreground/80 cursor-not-allowed'
                   }`}
                 >
                   Section {section.id}
                 </button>
                 {isComplete && (
-                  <CheckCircle2 className="w-4 h-4 text-success" />
+                  <CheckCircle2 className="w-4 h-4 text-maturity-managed-accessible" aria-hidden="true" />
                 )}
               </div>
             );

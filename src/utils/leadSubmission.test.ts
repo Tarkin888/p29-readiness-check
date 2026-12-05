@@ -2,7 +2,13 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { sections } from '../data/questions';
-import { buildLeadPayload, hasCompletedAssessment, shouldSubmitLead } from './leadSubmission';
+import {
+  buildLeadPayload,
+  getFirstIncompleteSection,
+  getResumeDestination,
+  hasCompletedAssessment,
+  shouldSubmitLead,
+} from './leadSubmission';
 import type { AssessmentState } from '../context/AssessmentContext';
 
 const allAnswers = Object.fromEntries(
@@ -32,6 +38,28 @@ const sectionScores = sections.map(section => ({ name: section.name, score: 15, 
 test('a lead is submitted only when all 25 questions are answered', () => {
   assert.equal(hasCompletedAssessment(allAnswers), true);
   assert.equal(hasCompletedAssessment({ ...allAnswers, q25: undefined }), false);
+});
+
+test('first incomplete section identifies the earliest section with a missing answer', () => {
+  assert.equal(getFirstIncompleteSection({}), 1);
+  const missingQ7 = { ...allAnswers };
+  delete missingQ7.q7;
+  assert.equal(getFirstIncompleteSection(missingQ7), 2);
+  const missingQ25 = { ...allAnswers };
+  delete missingQ25.q25;
+  assert.equal(getFirstIncompleteSection(missingQ25), 5);
+  assert.equal(getFirstIncompleteSection(allAnswers), null);
+});
+
+test('resume destination goes to results when complete and profile or current section otherwise', () => {
+  assert.equal(getResumeDestination(state), '/results');
+  assert.equal(getResumeDestination({ ...state, companyProfile: null }), '/assessment/profile');
+  const incompleteAnswers = { ...allAnswers };
+  delete incompleteAnswers.q25;
+  assert.equal(
+    getResumeDestination({ ...state, answers: incompleteAnswers, currentSection: 3 }),
+    '/assessment/section/3',
+  );
 });
 
 test('refreshing results does not resubmit the same assessment', () => {

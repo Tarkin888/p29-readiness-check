@@ -5,12 +5,21 @@ import { useNavigate } from 'react-router-dom';
 const AboutAssessment = () => {
   const navigate = useNavigate();
 
+  const handleBack = () => {
+    const historyIndex = window.history.state?.idx;
+    if (typeof historyIndex === 'number' && historyIndex > 0) {
+      navigate(-1);
+    } else {
+      navigate('/');
+    }
+  };
+
   return (
     <div className="min-h-screen bg-background">
       <div className="container mx-auto max-w-4xl py-12 px-6">
         <Button 
           variant="ghost" 
-          onClick={() => navigate(-1)}
+          onClick={handleBack}
           className="mb-8"
         >
           <ArrowLeft className="w-4 h-4 mr-2" />
@@ -63,7 +72,7 @@ const AboutAssessment = () => {
               Assessment Methodology
             </h2>
             <p className="text-muted-foreground">
-              This assessment was developed by Zia Rezvi ACMA CGMA of Accelerated Growth Consulting, drawing on more than 35 years in audit, risk, controls and governance, including delivering a 16-month FTSE 100 material controls programme. It is aligned to the UK Corporate Governance Code 2024 and FRC guidance published up to November 2026. It evaluates your organisation across five governance domains:
+              This assessment was developed by Zia Rezvi ACMA CGMA of Accelerated Growth Consulting Ltd, drawing on more than 35 years in audit, risk, controls and governance, including delivering a 16-month FTSE 100 material controls programme. It is aligned to the UK Corporate Governance Code 2024 and FRC guidance published up to November 2026. It evaluates your organisation across five governance domains:
             </p>
             <div className="grid md:grid-cols-2 gap-4 mt-4">
               <div className="bg-card border border-border rounded-lg p-4">
@@ -161,8 +170,8 @@ const AboutAssessment = () => {
             <h3 className="text-xl font-semibold mb-4">Ready to assess your Provision 29 readiness?</h3>
             <Button 
               size="lg"
-              onClick={() => navigate('/')}
-              className="bg-accent hover:bg-accent/90"
+              onClick={() => navigate('/assessment/profile')}
+              className="w-full sm:w-auto bg-accent hover:bg-accent/90"
             >
               Start Assessment
             </Button>

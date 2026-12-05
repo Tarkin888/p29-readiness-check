@@ -81,7 +81,7 @@ const CompanyProfile = () => {
   return (
     <div className="min-h-screen bg-background py-12 px-6">
       <div className="container mx-auto max-w-3xl">
-        <div className="bg-card border border-border rounded-2xl p-8 shadow-lg">
+        <div className="bg-card border border-border rounded-2xl p-6 sm:p-8 shadow-lg">
           <h1 className="text-3xl font-bold mb-2">Company Profile</h1>
           <p className="text-muted-foreground mb-8">
             Tell us about your organisation to customise your assessment
@@ -243,10 +243,10 @@ const CompanyProfile = () => {
                 type="submit"
                 size="lg"
                 disabled={!isValid}
-                className="px-8"
+                className="w-full sm:w-auto px-6 sm:px-8"
               >
-                Begin Assessment
-                <ArrowRight className="ml-2 w-5 h-5" />
+                <span>Begin Assessment</span>
+                <ArrowRight className="w-5 h-5 shrink-0" aria-hidden="true" />
               </Button>
             </div>
           </form>

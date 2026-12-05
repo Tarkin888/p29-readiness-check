@@ -63,6 +63,10 @@ export default {
         warning: "hsl(var(--warning))",
         error: "hsl(var(--error))",
         info: "hsl(var(--info))",
+        "demo-banner": {
+          DEFAULT: "hsl(var(--demo-banner))",
+          foreground: "hsl(var(--demo-banner-foreground))",
+        },
       },
       fontFamily: {
         poppins: ['Poppins', 'sans-serif'],

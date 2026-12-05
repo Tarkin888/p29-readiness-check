@@ -2,6 +2,7 @@ import { Button } from '@/components/ui/button';
 import { Shield, BarChart3, Calendar, ArrowRight } from 'lucide-react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAssessment } from '@/context/AssessmentContext';
+import { getResumeDestination } from '@/utils/leadSubmission';
 
 const Landing = () => {
   const navigate = useNavigate();
@@ -20,11 +21,11 @@ const Landing = () => {
       <section className="gradient-hero py-20 px-6">
         <div className="container mx-auto max-w-6xl">
           <div className="max-w-3xl mx-auto text-center">
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-accent/10 text-accent rounded-full text-sm font-semibold mb-6">
+            <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 border border-primary/15 text-primary rounded-full text-sm font-semibold mb-6">
               Provision 29 now in force - first declarations in 2027
             </div>
             
-            <h1 className="text-5xl md:text-6xl font-bold mb-6 text-balance">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold mb-6 text-balance">
               Is Your Organisation Ready for Its First Provision 29 Declaration?
             </h1>
             
@@ -34,27 +35,20 @@ const Landing = () => {
 
             {hasExistingData ? (
               <div className="flex flex-col gap-4 items-center">
-                <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <div className="flex flex-col sm:flex-row gap-4 justify-center w-full sm:w-auto">
                   <Button 
                     size="lg" 
-                    onClick={() => {
-                      // Navigate to current section if profile exists, otherwise to profile
-                      if (state.companyProfile) {
-                        navigate(`/assessment/section/${state.currentSection}`);
-                      } else {
-                        navigate('/assessment/profile');
-                      }
-                    }}
-                    className="text-lg px-8 py-6 bg-accent hover:bg-accent/90 shadow-lg hover:shadow-xl transition-all"
+                    onClick={() => navigate(getResumeDestination(state))}
+                    className="w-full sm:w-auto h-auto text-base sm:text-lg px-6 sm:px-8 py-4 sm:py-6 bg-accent hover:bg-accent/90 shadow-lg hover:shadow-xl transition-all"
                   >
-                    Resume Assessment ({completionPercentage}% Complete)
-                    <ArrowRight className="ml-2 w-5 h-5" />
+                    <span>Resume Assessment ({completionPercentage}% Complete)</span>
+                    <ArrowRight className="w-5 h-5 shrink-0" aria-hidden="true" />
                   </Button>
                   <Button 
                     size="lg"
                     variant="outline"
                     onClick={handleStartNew}
-                    className="text-lg px-8 py-6 border-2"
+                    className="w-full sm:w-auto h-auto text-base sm:text-lg px-6 sm:px-8 py-4 sm:py-6 border-2"
                   >
                     Start New Assessment
                   </Button>
@@ -67,10 +61,10 @@ const Landing = () => {
               <Button 
                 size="lg" 
                 onClick={() => navigate('/assessment/profile')}
-                className="text-lg px-8 py-6 bg-accent hover:bg-accent/90 shadow-lg hover:shadow-xl transition-all"
+                className="w-full sm:w-auto h-auto text-base sm:text-lg px-6 sm:px-8 py-4 sm:py-6 bg-accent hover:bg-accent/90 shadow-lg hover:shadow-xl transition-all"
               >
-                Start Free Assessment
-                <ArrowRight className="ml-2 w-5 h-5" />
+                <span>Start Free Assessment</span>
+                <ArrowRight className="w-5 h-5 shrink-0" aria-hidden="true" />
               </Button>
             )}
           </div>
@@ -118,15 +112,15 @@ const Landing = () => {
 
       {/* Trust Indicators */}
       <section className="py-12 px-6 bg-muted/30">
-        <div className="container mx-auto max-w-4xl">
-          <div className="flex flex-wrap justify-center gap-6 text-center">
-            <div className="px-6 py-3 bg-card rounded-lg border border-border">
+        <div className="container mx-auto max-w-6xl">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap lg:flex-nowrap justify-center items-stretch gap-4 lg:gap-6 text-center">
+            <div className="px-5 py-3 bg-card rounded-lg border border-border flex items-center justify-center">
               <span className="text-sm font-semibold">About 10 minutes</span>
             </div>
-            <div className="px-6 py-3 bg-card rounded-lg border border-border">
+            <div className="px-5 py-3 bg-card rounded-lg border border-border flex items-center justify-center">
               <span className="text-sm font-semibold">Aligned to the 2024 Code and FRC guidance (November 2026)</span>
             </div>
-            <div className="px-6 py-3 bg-card rounded-lg border border-border">
+            <div className="px-5 py-3 bg-card rounded-lg border border-border flex items-center justify-center">
               <span className="text-sm font-semibold">Developed by Zia Rezvi ACMA CGMA</span>
             </div>
           </div>
@@ -140,20 +134,24 @@ const Landing = () => {
             <p className="text-lg font-semibold text-foreground mb-4">
               Protecht + Zia Rezvi: Achieving Confidence for Your Provision 29 Declaration
             </p>
-            <p className="text-muted-foreground mb-4">
-              Assessment developed by Zia Rezvi ACMA CGMA, Accelerated Growth Consulting Ltd |{' '}
-              <a href="mailto:zrezvi@gmail.com" className="hover:text-primary transition-colors">zrezvi@gmail.com</a> |{' '}
-              <a href="https://www.linkedin.com/in/ziarezv/" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">LinkedIn</a>
+            <p className="text-muted-foreground mb-4 flex flex-col xl:flex-row items-center justify-center gap-x-2 gap-y-1">
+              <span>Assessment developed by Zia Rezvi ACMA CGMA, Accelerated Growth Consulting Ltd</span>
+              <span className="hidden xl:inline" aria-hidden="true">|</span>
+              <span className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
+                <a href="mailto:zrezvi@gmail.com" className="hover:text-primary transition-colors">zrezvi@gmail.com</a>
+                <span aria-hidden="true">|</span>
+                <a href="https://www.linkedin.com/in/ziarezv/" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">LinkedIn</a>
+              </span>
             </p>
             <p className="text-sm text-muted-foreground mb-4">
               This is a self-assessment for guidance only. It is not legal advice and does not confirm compliance with the UK Corporate Governance Code. Protecht ERM is a product of Protecht Group.
             </p>
             <p className="text-sm text-muted-foreground mb-4">© 2026 Accelerated Growth Consulting Ltd</p>
-            <div className="flex flex-wrap justify-center gap-6 text-sm text-muted-foreground">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-center justify-center gap-3 sm:gap-6 text-sm text-muted-foreground">
               <Link to="/privacy-policy" className="hover:text-primary transition-colors">Privacy Policy</Link>
-              <span>|</span>
+              <span className="hidden sm:inline" aria-hidden="true">|</span>
               <Link to="/about-assessment" className="hover:text-primary transition-colors">About This Assessment</Link>
-              <span>|</span>
+              <span className="hidden sm:inline" aria-hidden="true">|</span>
               <Link to="/demo-results" className="hover:text-primary transition-colors">View Demo Results</Link>
             </div>
           </div>
