@@ -140,6 +140,15 @@ const Landing = () => {
             <p className="text-lg font-semibold text-foreground mb-4">
               Protecht + Zia Rezvi: Achieving Confidence for Your Provision 29 Declaration
             </p>
+            <p className="text-muted-foreground mb-4">
+              Assessment developed by Zia Rezvi ACMA CGMA, Accelerated Growth Consulting Ltd |{' '}
+              <a href="mailto:zrezvi@gmail.com" className="hover:text-primary transition-colors">zrezvi@gmail.com</a> |{' '}
+              <a href="https://www.linkedin.com/in/ziarezv/" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">LinkedIn</a>
+            </p>
+            <p className="text-sm text-muted-foreground mb-4">
+              This is a self-assessment for guidance only. It is not legal advice and does not confirm compliance with the UK Corporate Governance Code. Protecht ERM is a product of Protecht Group.
+            </p>
+            <p className="text-sm text-muted-foreground mb-4">© 2026 Accelerated Growth Consulting Ltd</p>
             <div className="flex flex-wrap justify-center gap-6 text-sm text-muted-foreground">
               <Link to="/privacy-policy" className="hover:text-primary transition-colors">Privacy Policy</Link>
               <span>|</span>

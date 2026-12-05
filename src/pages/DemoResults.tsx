@@ -67,7 +67,7 @@ const DemoResults = () => {
             </div>
 
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Your organization shows moderate readiness for Provision 29. Key areas identified for improvement.
+              Your organisation shows moderate readiness for Provision 29. Key areas identified for improvement.
             </p>
           </div>
 
@@ -120,13 +120,13 @@ const DemoResults = () => {
               </div>
               <div>
                 <h2 className="text-xl font-bold mb-2 text-amber-800 dark:text-amber-200">
-                  Provision 29 Deadline: 1 January 2026
+                  Provision 29 Now in Force
                 </h2>
                 <p className="text-2xl font-bold text-amber-600 dark:text-amber-400 mb-2">
-                  Time remaining: ~12 days
+                  First declarations from early 2027
                 </p>
                 <p className="text-amber-700 dark:text-amber-300 text-sm">
-                  The board must declare confidence in the effectiveness of internal controls by this date.
+                  Provision 29 applies to financial years beginning on or after 1 January 2026. The board declares whether the company's material controls were effective as at the balance sheet date.
                 </p>
               </div>
             </div>

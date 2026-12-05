@@ -2,5 +2,7 @@
 - [x] Update existing landing, results, assessment and report wording without changing layout, colours or scoring.
 - [x] Update page metadata.
 - [x] Verify existing pages and assessment results (all 25 answers at 3 retain a 75% score).
-- [ ] Add requested About content only if permission to add its missing route is given; blocked on user answer.
-- [ ] Restore working Privacy and Demo links; their destination pages are absent in this version, blocked on permission to add routes beyond the content-only scope.
+- [x] Update About content on its restored existing route; no new route needed.
+- [x] Preserve restored Privacy, About and Demo links and update Demo declaration-cycle wording.
+
+- [x] Verify merged content, all footer destinations, the 65% demo score and the unchanged 75% full assessment result; no runtime errors and build OK.

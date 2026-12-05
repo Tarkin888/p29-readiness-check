@@ -19,7 +19,7 @@ const AboutAssessment = () => {
 
         <h1 className="text-4xl font-bold mb-4">About This Assessment</h1>
         <p className="text-xl text-muted-foreground mb-12">
-          Understanding your Provision 29 readiness in 10 minutes
+          Understanding your Provision 29 readiness in about 10 minutes
         </p>
 
         <div className="space-y-12">
@@ -30,10 +30,29 @@ const AboutAssessment = () => {
               What is Provision 29?
             </h2>
             <p className="text-muted-foreground">
-              Provision 29 is a requirement under the 2024 UK Corporate Governance Code that mandates boards of Premium Listed companies to declare the effectiveness of their material controls. Starting January 2026, boards must provide a formal declaration on the effectiveness of their risk management and internal control framework.
+              Provision 29 of the UK Corporate Governance Code 2024 asks the board to monitor the company's risk management and internal control framework and, at least annually, to review its effectiveness. For financial years beginning on or after 1 January 2026, the annual report should include:
             </p>
+            <ol className="list-decimal list-outside pl-6 text-muted-foreground space-y-2">
+              <li>a description of how the board has monitored and reviewed the effectiveness of the framework;</li>
+              <li>a declaration of whether the company's material controls were effective as at the balance sheet date; and</li>
+              <li>a description of any material controls that were not effective at that date, the action taken or proposed to improve them, and progress on any issues previously reported.</li>
+            </ol>
             <p className="text-muted-foreground">
-              This represents a significant shift from the previous "comply or explain" approach to a more rigorous "declare and evidence" requirement.
+              The Code applies on a 'comply or explain' basis to companies in the commercial companies category (and the closed-ended investment funds category) of the UK Listing Rules. The first declarations appear in annual reports published from early 2027, and the cycle then repeats every year.
+            </p>
+          </section>
+
+          <section className="space-y-4">
+            <h2 className="text-2xl font-semibold">What the FRC has said</h2>
+            <ul className="list-disc list-outside pl-6 text-muted-foreground space-y-2">
+              <li>The board decides which controls are material. The FRC does not prescribe a definition or a number, although it reports that most companies it has engaged with identify between 30 and 50.</li>
+              <li>The FRC will not provide wording for the declaration, and expects reporting to be concise - around two pages.</li>
+              <li>External assurance over material controls is a decision for the board, not a Code requirement.</li>
+              <li>The external auditor does not give an opinion on the Provision 29 statement.</li>
+              <li>The FRC expects material cyber controls to be considered within Provision 29 reporting.</li>
+            </ul>
+            <p className="text-sm text-muted-foreground">
+              Sources: FRC Provision 29 Mythbusters (January, June and September 2026); FRC Annual Review of Corporate Governance Reporting (November 2026). Content last reviewed: 5 December 2026.
             </p>
           </section>
 
@@ -44,28 +63,28 @@ const AboutAssessment = () => {
               Assessment Methodology
             </h2>
             <p className="text-muted-foreground">
-              This assessment is based on the CIMA/ACMA certified methodology and draws from over 100 FTSE implementations. It evaluates your organisation across five key governance domains:
+              This assessment was developed by Zia Rezvi ACMA CGMA of Accelerated Growth Consulting, drawing on more than 35 years in audit, risk, controls and governance, including delivering a 16-month FTSE 100 material controls programme. It is aligned to the UK Corporate Governance Code 2024 and FRC guidance published up to November 2026. It evaluates your organisation across five governance domains:
             </p>
             <div className="grid md:grid-cols-2 gap-4 mt-4">
               <div className="bg-card border border-border rounded-lg p-4">
-                <h3 className="font-semibold mb-2">1. Risk Governance</h3>
-                <p className="text-sm text-muted-foreground">Framework alignment, risk appetite, and governance structure</p>
+                <h3 className="font-semibold mb-2">1. Risk Governance Framework</h3>
+                <p className="text-sm text-muted-foreground">Framework ownership, principal risks (including cyber), risk appetite and alignment to recognised standards</p>
               </div>
               <div className="bg-card border border-border rounded-lg p-4">
-                <h3 className="font-semibold mb-2">2. Material Controls</h3>
-                <p className="text-sm text-muted-foreground">Control identification, documentation, and risk-control mapping</p>
+                <h3 className="font-semibold mb-2">2. Material Controls Identification</h3>
+                <p className="text-sm text-muted-foreground">Definition, selection and approval of material controls, and their link to principal risks</p>
               </div>
               <div className="bg-card border border-border rounded-lg p-4">
                 <h3 className="font-semibold mb-2">3. Monitoring & Testing</h3>
-                <p className="text-sm text-muted-foreground">Testing frequency, three lines of defence, and evidence capture</p>
+                <p className="text-sm text-muted-foreground">Year-round assessment of material controls, evidence and handling of ineffective controls</p>
               </div>
               <div className="bg-card border border-border rounded-lg p-4">
                 <h3 className="font-semibold mb-2">4. Board Oversight</h3>
-                <p className="text-sm text-muted-foreground">Board reporting, dashboards, and declaration readiness</p>
+                <p className="text-sm text-muted-foreground">Board reporting, understanding of the declaration and how the board reaches its conclusion</p>
               </div>
               <div className="bg-card border border-border rounded-lg p-4 md:col-span-2">
-                <h3 className="font-semibold mb-2">5. Audit Committee</h3>
-                <p className="text-sm text-muted-foreground">Committee oversight, assurance processes, and external audit coordination</p>
+                <h3 className="font-semibold mb-2">5. Audit Committee Engagement</h3>
+                <p className="text-sm text-muted-foreground">Committee remit, review cycle, deficiencies and remediation, and preparation for the declaration</p>
               </div>
             </div>
           </section>
@@ -84,35 +103,35 @@ const AboutAssessment = () => {
                 <div className="w-3 h-3 rounded-full bg-[hsl(var(--maturity-initial))]"></div>
                 <div>
                   <span className="font-semibold">Initial (0-20%)</span>
-                  <span className="text-muted-foreground ml-2">— Ad-hoc processes, minimal documentation</span>
+                  <span className="text-muted-foreground ml-2">- Foundations not yet in place</span>
                 </div>
               </div>
               <div className="flex items-center gap-4 p-3 bg-card border border-border rounded-lg">
                 <div className="w-3 h-3 rounded-full bg-[hsl(var(--maturity-developing))]"></div>
                 <div>
                   <span className="font-semibold">Developing (21-40%)</span>
-                  <span className="text-muted-foreground ml-2">— Basic processes in place, some gaps remain</span>
+                  <span className="text-muted-foreground ml-2">- Basic processes in place, significant gaps remain</span>
                 </div>
               </div>
               <div className="flex items-center gap-4 p-3 bg-card border border-border rounded-lg">
                 <div className="w-3 h-3 rounded-full bg-[hsl(var(--maturity-defined))]"></div>
                 <div>
                   <span className="font-semibold">Defined (41-60%)</span>
-                  <span className="text-muted-foreground ml-2">— Documented processes, consistent application</span>
+                  <span className="text-muted-foreground ml-2">- Documented processes, gaps in evidence or board reporting</span>
                 </div>
               </div>
               <div className="flex items-center gap-4 p-3 bg-card border border-border rounded-lg">
                 <div className="w-3 h-3 rounded-full bg-[hsl(var(--maturity-managed))]"></div>
                 <div>
                   <span className="font-semibold">Managed (61-80%)</span>
-                  <span className="text-muted-foreground ml-2">— Measured and controlled processes</span>
+                  <span className="text-muted-foreground ml-2">- Well-evidenced processes, declaration process being tested</span>
                 </div>
               </div>
               <div className="flex items-center gap-4 p-3 bg-card border border-border rounded-lg">
                 <div className="w-3 h-3 rounded-full bg-[hsl(var(--maturity-optimised))]"></div>
                 <div>
                   <span className="font-semibold">Optimised (81-100%)</span>
-                  <span className="text-muted-foreground ml-2">— Continuous improvement, industry-leading</span>
+                  <span className="text-muted-foreground ml-2">- Embedded, evidenced and sustained across declaration cycles</span>
                 </div>
               </div>
             </div>
