@@ -92,7 +92,7 @@ const Results = () => {
         timeline={timeline}
         alertBanner={
           submissionFailed ? (
-            <p role="alert" className="mb-10 rounded-lg border border-maturity-developing bg-maturity-developing-tint p-4 text-base text-foreground">
+            <p role="alert" className="mb-10 rounded-[10px] border border-maturity-developing bg-maturity-developing-tint p-4 text-base text-foreground">
               Your results are available below, but we could not complete the automatic submission to the assessment team. You can still download your PDF.
             </p>
           ) : null
@@ -104,24 +104,24 @@ const Results = () => {
                 size="lg"
                 onClick={handleDownloadPdf}
                 disabled={isPreparingPdf}
-                className="w-full h-auto min-h-12 py-4 px-4 sm:px-6 text-base"
+                className="w-full text-base"
               >
                 <Download className="w-5 h-5 shrink-0" aria-hidden="true" />
                 <span>{isPreparingPdf ? 'Preparing your PDF...' : 'Download your results (PDF)'}</span>
               </Button>
-              <Button size="lg" asChild className="w-full h-auto min-h-12 py-4 px-4 sm:px-6 text-base">
+              <Button size="lg" asChild className="w-full text-base">
                 <a href="https://www.protechtgroup.com/en-gb/" target="_blank" rel="noopener noreferrer">
                   <Calendar className="w-5 h-5 shrink-0" aria-hidden="true" />
                   <span>Book a Protecht demo</span>
                 </a>
               </Button>
-              <Button size="lg" variant="outline" asChild className="w-full h-auto min-h-12 py-4 px-4 sm:px-6 text-base">
+              <Button size="lg" variant="outline" asChild className="w-full text-base">
                 <a href="https://www.protechtgroup.com/en-gb/uk-corporate-governance-code" target="_blank" rel="noopener noreferrer">
                   <ExternalLink className="w-5 h-5 shrink-0" aria-hidden="true" />
                   <span>Explore Protecht's UK Corporate Governance Code resources</span>
                 </a>
               </Button>
-              <Button size="lg" variant="outline" asChild className="w-full h-auto min-h-12 py-4 px-4 sm:px-6 text-base">
+              <Button size="lg" variant="outline" asChild className="w-full text-base">
                 <a href="mailto:zrezvi@gmail.com?subject=Provision%2029%20readiness%20results">
                   <Mail className="w-5 h-5 shrink-0" aria-hidden="true" />
                   <span>Talk to Zia Rezvi about your results</span>

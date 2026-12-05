@@ -43,7 +43,7 @@ const DemoResults = () => {
             <Button
               size="lg"
               asChild
-              className="w-full sm:w-auto h-auto min-h-12 py-4 px-6 sm:px-8 text-base"
+              className="w-full sm:w-auto text-base"
             >
               <Link to="/">
                 <span>Start your own assessment</span>
@@ -54,7 +54,7 @@ const DemoResults = () => {
               size="lg"
               variant="outline"
               asChild
-              className="w-full sm:w-auto h-auto min-h-12 py-4 px-6 sm:px-8 text-base"
+              className="w-full sm:w-auto text-base"
             >
               <Link to={returnDestination}>
                 <ArrowLeft className="w-5 h-5 shrink-0" aria-hidden="true" />

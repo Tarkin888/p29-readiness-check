@@ -22,6 +22,7 @@ export default {
         primary: {
           DEFAULT: "hsl(var(--primary))",
           hover: "hsl(var(--primary-hover))",
+          pressed: "hsl(var(--primary-pressed))",
           foreground: "hsl(var(--primary-foreground))",
         },
         secondary: {
@@ -38,6 +39,7 @@ export default {
         },
         accent: {
           DEFAULT: "hsl(var(--accent))",
+          hover: "hsl(var(--accent-hover))",
           foreground: "hsl(var(--accent-foreground))",
         },
         popover: {
@@ -48,10 +50,10 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
-        protecht: {
-          accent: "hsl(var(--protecht-accent))",
-          gold: "hsl(var(--protecht-gold))",
-          goldText: "hsl(var(--protecht-gold-text))",
+        pastel: {
+          teal: "hsl(var(--pastel-teal))",
+          peach: "hsl(var(--pastel-peach))",
+          indigo: "hsl(var(--pastel-indigo))",
         },
         maturity: {
           initial: "hsl(var(--maturity-initial))",
@@ -70,8 +72,13 @@ export default {
         },
       },
       fontFamily: {
-        poppins: ['Poppins', 'sans-serif'],
-        sans: ['Poppins', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+        figtree: ['Figtree', 'sans-serif'],
+        sans: ['Figtree', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+      },
+      boxShadow: {
+        card: "var(--shadow-card)",
+        "card-hover": "var(--shadow-card-hover)",
+        button: "var(--shadow-button)",
       },
       borderRadius: {
         lg: "var(--radius)",

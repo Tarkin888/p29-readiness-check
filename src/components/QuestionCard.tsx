@@ -15,8 +15,8 @@ export const QuestionCard = ({ question, questionNumber }: QuestionCardProps) =>
   };
 
   return (
-    <div className="bg-card border border-border rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow">
-      <h3 className="text-lg font-semibold mb-4 text-foreground">
+    <div className="card-surface">
+      <h3 className="text-[26px] font-medium mb-4 text-foreground">
         {questionNumber}. {question.text}
       </h3>
       
@@ -32,7 +32,7 @@ export const QuestionCard = ({ question, questionNumber }: QuestionCardProps) =>
               value={option.value}
               checked={selectedValue === option.value}
               onChange={() => handleSelect(option.value)}
-              className="mt-1 w-5 h-5 text-accent focus:ring-2 focus:ring-accent focus:ring-offset-2 cursor-pointer"
+              className="mt-1 w-5 h-5 accent-accent text-accent focus:ring-[3px] focus:ring-accent/15 focus:ring-offset-0 cursor-pointer"
             />
             <span className="text-base text-foreground flex-1">{option.label}</span>
           </label>

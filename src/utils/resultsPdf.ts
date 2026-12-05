@@ -27,7 +27,7 @@ export const buildResultsPdf = (data: ResultsPdfData): jsPDF => {
   const pageWidth = 210;
   const contentWidth = pageWidth - margin * 2;
   const contentBottom = 270;
-  const darkText: [number, number, number] = [30, 41, 59];
+  const darkText: [number, number, number] = [30, 33, 60];
   const headerTitle = 'Provision 29 Readiness Results';
   const companyLabel = data.companyName.trim();
   let y = margin;
@@ -48,7 +48,7 @@ export const buildResultsPdf = (data: ResultsPdfData): jsPDF => {
     headerCompanyLines.forEach((line, index) => {
       doc.text(line, margin, 18.8 + index * 4.5);
     });
-    doc.setDrawColor(220, 225, 232);
+    doc.setDrawColor(214, 214, 219);
     doc.line(margin, continuationHeaderRuleY, pageWidth - margin, continuationHeaderRuleY);
   };
 
@@ -113,7 +113,7 @@ export const buildResultsPdf = (data: ResultsPdfData): jsPDF => {
     doc.text(domain, columns.domain, y + 5.5);
     doc.text(score, columns.score, y + 5.5);
     doc.text(percentage, columns.percentage, y + 5.5);
-    doc.setDrawColor(220, 225, 232);
+    doc.setDrawColor(214, 214, 219);
     doc.line(margin, y + 8, pageWidth - margin, y + 8);
     y += 10;
   };
@@ -148,7 +148,7 @@ export const buildResultsPdf = (data: ResultsPdfData): jsPDF => {
   const pageCount = doc.getNumberOfPages();
   for (let page = 1; page <= pageCount; page += 1) {
     doc.setPage(page);
-    doc.setDrawColor(220, 225, 232);
+    doc.setDrawColor(214, 214, 219);
     doc.line(margin, 280, pageWidth - margin, 280);
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(10);

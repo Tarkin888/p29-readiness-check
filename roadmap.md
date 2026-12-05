@@ -30,3 +30,9 @@
 - [x] Apply the Protecht palette while preserving maturity colours, content, scoring, titles, favicon and PDF.
 - [x] Add the shared Protecht | Zia Rezvi header lockup to every route.
 - [x] Verify text contrast, control hover states, all routes and mobile layout.
+
+# Protecht website re-skin
+- [x] Replace red and gold with ink and blue, add pastel fills and switch to Figtree.
+- [x] Apply the specified buttons, links, cards, forms, progress and responsive typography.
+- [x] Update only PDF colours and the ink favicon while preserving all text, titles, scoring, routes and logic.
+- [x] Verify all routes, contrast, focus states, desktop and mobile layout, and existing tests.

@@ -2,54 +2,53 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+/* Definition of the design system. All colours, fonts and shadows use shared tokens. */
 
 @layer base {
   :root {
-    /* Protecht co-brand palette */
-    --protecht-accent: 2.317597 92.094862% 49.607843%;       /* #F3130A */
-    --protecht-gold: 40.813953 100% 33.725490%;              /* #AC7500 */
-    --protecht-gold-text: 40.869565 100% 27.058824%;         /* #8A5E00 */
-
-    --background: 0 0% 98.039216%;                           /* #FAFAFA */
-    --foreground: 214 25% 23.529412%;                        /* #2D3A4B */
+    --background: 0 0% 100%;                                  /* #FFFFFF */
+    --foreground: 234 33.333333% 17.647059%;                  /* #1E213C */
 
     --card: 0 0% 100%;
-    --card-foreground: 214 25% 23.529412%;
+    --card-foreground: 234 33.333333% 17.647059%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 214 25% 23.529412%;
+    --popover-foreground: 234 33.333333% 17.647059%;
 
-    --primary: 2.234043 92.156863% 40%;                      /* #C40F08 */
-    --primary-hover: 2.130178 92.349727% 35.882353%;         /* #B00D07 */
+    --primary: 234 33.333333% 17.647059%;                     /* #1E213C */
+    --primary-hover: 231.428571 43.209877% 15.882353%;        /* #171C3A */
+    --primary-pressed: 0 0% 0%;                               /* #000000 */
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 40 33% 95%;
-    --secondary-foreground: 214 25% 23.529412%;
+    --secondary: 0 0% 93.725490%;                             /* #EFEFEF */
+    --secondary-foreground: 234 33.333333% 17.647059%;
 
-    --muted: 214 20% 95%;
-    --muted-foreground: 214 18% 36%;
+    --muted: 0 0% 93.725490%;
+    --muted-foreground: 232.8 14.450867% 33.921569%;          /* #4A4D63 */
 
-    --accent: 2.317597 92.094862% 49.607843%;                /* #F3130A: graphics only */
+    --accent: 224.579439 91.452991% 54.117647%;               /* #1F56F5 */
+    --accent-hover: 232 100% 50%;                             /* #0022FF */
     --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 84% 60%;
+    --pastel-teal: 186 71.428571% 94.509804%;                 /* #E7F9FB */
+    --pastel-peach: 36.734694 100% 90.392157%;                /* #FFECCE */
+    --pastel-indigo: 237.931034 78.378378% 92.745098%;        /* #DEDFFB */
+
+    --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 214 16% 84%;
-    --input: 214 16% 84%;
-    --ring: 2.317597 92.094862% 49.607843%;
+    --border: 240 6.493506% 84.901961%;                       /* #D6D6DB */
+    --input: 240 6.493506% 84.901961%;
+    --ring: 224.579439 91.452991% 54.117647%;
 
-    --radius: 0.75rem;
+    --radius: 10px;
 
     /* Maturity Level Colors */
-    --maturity-initial: 0 72% 51%;      /* Red 600 */
-    --maturity-developing: 25 95% 53%;   /* Orange 500 */
-    --maturity-defined: 45 93% 47%;      /* Amber 500 */
-    --maturity-managed: 142 71% 45%;     /* Green 500 */
-    --maturity-optimised: 142 76% 36%;   /* Dark Green 700 */
+    --maturity-initial: 0 72% 51%;
+    --maturity-developing: 25 95% 53%;
+    --maturity-defined: 45 93% 47%;
+    --maturity-managed: 142 71% 45%;
+    --maturity-optimised: 142 76% 36%;
 
     /* Accessible maturity text shades; brighter tones remain on rings and bars. */
     --maturity-initial-text: 0.00000000 73.70892019% 41.76470588%;
@@ -58,19 +57,17 @@ All colors MUST be HSL.
     --maturity-managed-text: 142.42990654 71.81208054% 29.21568627%;
     --maturity-optimised-text: 142.78481013 64.22764228% 24.11764706%;
 
-    /* Semantic Colors */
+    /* Semantic Colours */
     --success: 142 71% 45%;
     --warning: 45 93% 47%;
     --error: 0 72% 51%;
-    --info: 217 91% 60%;
+    --info: 224.579439 91.452991% 54.117647%;
     --demo-banner: 45 93% 47%;
-    --demo-banner-foreground: 214 25% 23.529412%;
+    --demo-banner-foreground: 234 33.333333% 17.647059%;
 
-    /* Protecht-specific Design Tokens */
-    --gradient-hero: linear-gradient(135deg, hsl(40 33% 95% / 0.8), hsl(2.317597 92.094862% 49.607843% / 0.04));
-    --shadow-card: 0 1px 3px hsl(214 25% 23.529412% / 0.08), 0 1px 2px hsl(214 25% 23.529412% / 0.06);
-    --shadow-card-hover: 0 10px 15px hsl(214 25% 23.529412% / 0.1), 0 4px 6px hsl(214 25% 23.529412% / 0.05);
-    --shadow-button: 0 4px 6px hsl(2.234043 92.156863% 40% / 0.24);
+    --shadow-card: 0 10px 16px hsl(0 0% 0% / 0.1), 0 6px 20px hsl(0 0% 0% / 0.1);
+    --shadow-card-hover: 0 10px 16px hsl(0 0% 0% / 0.1), 0 6px 20px hsl(0 0% 0% / 0.1);
+    --shadow-button: none;
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
 }
@@ -82,12 +79,14 @@ All colors MUST be HSL.
 
   body {
     @apply bg-background text-foreground;
-    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: 'Figtree', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
-  /* Prevent blue text selection highlighting on form labels and interactive elements */
   label,
   button,
   [role="button"],
@@ -100,7 +99,6 @@ All colors MUST be HSL.
     user-select: none;
   }
 
-  /* Remove tap highlight on mobile */
   button,
   a,
   input,
@@ -110,7 +108,6 @@ All colors MUST be HSL.
     -webkit-tap-highlight-color: transparent;
   }
 
-  /* Custom selection color for text that should be selectable */
   ::selection {
     background-color: hsl(var(--accent) / 0.2);
     color: hsl(var(--foreground));
@@ -122,35 +119,35 @@ All colors MUST be HSL.
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-weight: 700;
+    font-weight: 500;
     color: hsl(var(--foreground));
     line-height: 1.2;
   }
 
   h1 {
-    font-size: 3rem;
-    letter-spacing: -0.02em;
+    font-size: 36px;
   }
 
   h2 {
-    font-size: 2.25rem;
-    letter-spacing: -0.01em;
+    font-size: 36px;
   }
 
   h3 {
-    font-size: 1.5rem;
-    font-weight: 600;
+    font-size: 26px;
   }
 
   h4 {
-    font-size: 1.25rem;
-    font-weight: 600;
+    font-size: 20px;
   }
 }
 
 @layer components {
   .text-link {
-    @apply inline-flex items-center rounded-md bg-primary px-2 py-1 font-medium text-primary-foreground underline underline-offset-4 transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2;
+    @apply inline rounded-sm bg-transparent p-0 font-normal text-accent underline underline-offset-4 transition-colors hover:bg-transparent hover:text-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2;
+  }
+
+  .card-surface {
+    @apply rounded-[10px] border border-border bg-card p-6 text-card-foreground shadow-card transition-transform hover:-translate-y-0.5;
   }
 }
 
@@ -184,10 +181,6 @@ All colors MUST be HSL.
   }
   .bg-maturity-optimised-tint {
     background-color: hsl(var(--maturity-optimised) / 0.03);
-  }
-
-  .gradient-hero {
-    background: var(--gradient-hero);
   }
 
   .text-balance {

@@ -26,7 +26,7 @@ const AboutAssessment = () => {
           Back
         </Button>
 
-        <h1 className="text-4xl font-bold mb-4">About This Assessment</h1>
+        <h1 className="text-4xl font-medium mb-4">About This Assessment</h1>
         <p className="text-xl text-muted-foreground mb-12">
           Understanding your Provision 29 readiness in about 10 minutes
         </p>
@@ -34,7 +34,7 @@ const AboutAssessment = () => {
         <div className="space-y-12">
           {/* What is Provision 29 */}
           <section className="space-y-4">
-            <h2 className="text-2xl font-semibold flex items-center gap-3">
+            <h2 className="text-4xl font-medium flex items-center gap-3">
               <Shield className="w-6 h-6 text-accent" />
               What is Provision 29?
             </h2>
@@ -52,7 +52,7 @@ const AboutAssessment = () => {
           </section>
 
           <section className="space-y-4">
-            <h2 className="text-2xl font-semibold">What the FRC has said</h2>
+            <h2 className="text-4xl font-medium">What the FRC has said</h2>
             <ul className="list-disc list-outside pl-6 text-muted-foreground space-y-2">
               <li>The board decides which controls are material. The FRC does not prescribe a definition or a number, although it reports that most companies it has engaged with identify between 30 and 50.</li>
               <li>The FRC will not provide wording for the declaration, and expects reporting to be concise - around two pages.</li>
@@ -60,14 +60,14 @@ const AboutAssessment = () => {
               <li>The external auditor does not give an opinion on the Provision 29 statement.</li>
               <li>The FRC expects material cyber controls to be considered within Provision 29 reporting.</li>
             </ul>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-[15px] text-muted-foreground">
               Sources: FRC Provision 29 Mythbusters (January, June and September 2026); FRC Annual Review of Corporate Governance Reporting (November 2026). Content last reviewed: 5 December 2026.
             </p>
           </section>
 
           {/* Assessment Methodology */}
           <section className="space-y-4">
-            <h2 className="text-2xl font-semibold flex items-center gap-3">
+            <h2 className="text-4xl font-medium flex items-center gap-3">
               <BarChart3 className="w-6 h-6 text-accent" />
               Assessment Methodology
             </h2>
@@ -75,32 +75,32 @@ const AboutAssessment = () => {
               This assessment was developed by Zia Rezvi ACMA CGMA of Accelerated Growth Consulting Ltd, drawing on more than 35 years in audit, risk, controls and governance, including delivering a 16-month FTSE 100 material controls programme. It is aligned to the UK Corporate Governance Code 2024 and FRC guidance published up to November 2026. It evaluates your organisation across five governance domains:
             </p>
             <div className="grid md:grid-cols-2 gap-4 mt-4">
-              <div className="bg-card border border-border rounded-lg p-4">
-                <h3 className="font-semibold mb-2">1. Risk Governance Framework</h3>
-                <p className="text-sm text-muted-foreground">Framework ownership, principal risks (including cyber), risk appetite and alignment to recognised standards</p>
+              <div className="card-surface">
+                <h3 className="text-[26px] font-medium mb-2">1. Risk Governance Framework</h3>
+                <p className="text-[15px] text-muted-foreground">Framework ownership, principal risks (including cyber), risk appetite and alignment to recognised standards</p>
               </div>
-              <div className="bg-card border border-border rounded-lg p-4">
-                <h3 className="font-semibold mb-2">2. Material Controls Identification</h3>
-                <p className="text-sm text-muted-foreground">Definition, selection and approval of material controls, and their link to principal risks</p>
+              <div className="card-surface">
+                <h3 className="text-[26px] font-medium mb-2">2. Material Controls Identification</h3>
+                <p className="text-[15px] text-muted-foreground">Definition, selection and approval of material controls, and their link to principal risks</p>
               </div>
-              <div className="bg-card border border-border rounded-lg p-4">
-                <h3 className="font-semibold mb-2">3. Monitoring & Testing</h3>
-                <p className="text-sm text-muted-foreground">Year-round assessment of material controls, evidence and handling of ineffective controls</p>
+              <div className="card-surface">
+                <h3 className="text-[26px] font-medium mb-2">3. Monitoring & Testing</h3>
+                <p className="text-[15px] text-muted-foreground">Year-round assessment of material controls, evidence and handling of ineffective controls</p>
               </div>
-              <div className="bg-card border border-border rounded-lg p-4">
-                <h3 className="font-semibold mb-2">4. Board Oversight</h3>
-                <p className="text-sm text-muted-foreground">Board reporting, understanding of the declaration and how the board reaches its conclusion</p>
+              <div className="card-surface">
+                <h3 className="text-[26px] font-medium mb-2">4. Board Oversight</h3>
+                <p className="text-[15px] text-muted-foreground">Board reporting, understanding of the declaration and how the board reaches its conclusion</p>
               </div>
-              <div className="bg-card border border-border rounded-lg p-4 md:col-span-2">
-                <h3 className="font-semibold mb-2">5. Audit Committee Engagement</h3>
-                <p className="text-sm text-muted-foreground">Committee remit, review cycle, deficiencies and remediation, and preparation for the declaration</p>
+              <div className="card-surface md:col-span-2">
+                <h3 className="text-[26px] font-medium mb-2">5. Audit Committee Engagement</h3>
+                <p className="text-[15px] text-muted-foreground">Committee remit, review cycle, deficiencies and remediation, and preparation for the declaration</p>
               </div>
             </div>
           </section>
 
           {/* Maturity Levels */}
           <section className="space-y-4">
-            <h2 className="text-2xl font-semibold flex items-center gap-3">
+            <h2 className="text-4xl font-medium flex items-center gap-3">
               <CheckCircle className="w-6 h-6 text-accent" />
               Maturity Levels
             </h2>
@@ -108,35 +108,35 @@ const AboutAssessment = () => {
               Your responses are scored and mapped to one of five maturity levels:
             </p>
             <div className="space-y-3 mt-4">
-              <div className="flex items-center gap-4 p-3 bg-card border border-border rounded-lg">
+              <div className="card-surface flex items-center gap-4">
                 <div className="w-3 h-3 rounded-full bg-[hsl(var(--maturity-initial))]"></div>
                 <div>
                   <span className="font-semibold">Initial (0-20%)</span>{' '}
                   <span className="text-muted-foreground">- Foundations not yet in place</span>
                 </div>
               </div>
-              <div className="flex items-center gap-4 p-3 bg-card border border-border rounded-lg">
+              <div className="card-surface flex items-center gap-4">
                 <div className="w-3 h-3 rounded-full bg-[hsl(var(--maturity-developing))]"></div>
                 <div>
                   <span className="font-semibold">Developing (21-40%)</span>{' '}
                   <span className="text-muted-foreground">- Basic processes in place, significant gaps remain</span>
                 </div>
               </div>
-              <div className="flex items-center gap-4 p-3 bg-card border border-border rounded-lg">
+              <div className="card-surface flex items-center gap-4">
                 <div className="w-3 h-3 rounded-full bg-[hsl(var(--maturity-defined))]"></div>
                 <div>
                   <span className="font-semibold">Defined (41-60%)</span>{' '}
                   <span className="text-muted-foreground">- Documented processes, gaps in evidence or board reporting</span>
                 </div>
               </div>
-              <div className="flex items-center gap-4 p-3 bg-card border border-border rounded-lg">
+              <div className="card-surface flex items-center gap-4">
                 <div className="w-3 h-3 rounded-full bg-[hsl(var(--maturity-managed))]"></div>
                 <div>
                   <span className="font-semibold">Managed (61-80%)</span>{' '}
                   <span className="text-muted-foreground">- Well-evidenced processes, declaration process being tested</span>
                 </div>
               </div>
-              <div className="flex items-center gap-4 p-3 bg-card border border-border rounded-lg">
+              <div className="card-surface flex items-center gap-4">
                 <div className="w-3 h-3 rounded-full bg-[hsl(var(--maturity-optimised))]"></div>
                 <div>
                   <span className="font-semibold">Optimised (81-100%)</span>{' '}
@@ -148,7 +148,7 @@ const AboutAssessment = () => {
 
           {/* Who Should Take This */}
           <section className="space-y-4">
-            <h2 className="text-2xl font-semibold flex items-center gap-3">
+            <h2 className="text-4xl font-medium flex items-center gap-3">
               <Users className="w-6 h-6 text-accent" />
               Who Should Take This Assessment?
             </h2>
@@ -166,8 +166,8 @@ const AboutAssessment = () => {
           </section>
 
           {/* CTA */}
-          <div className="bg-secondary/30 rounded-xl p-8 text-center">
-            <h3 className="text-xl font-semibold mb-4">Ready to assess your Provision 29 readiness?</h3>
+          <div className="bg-secondary rounded-[10px] p-8 text-center">
+            <h3 className="text-[26px] font-medium mb-4">Ready to assess your Provision 29 readiness?</h3>
             <Button 
               size="lg"
               onClick={() => navigate('/assessment/profile')}

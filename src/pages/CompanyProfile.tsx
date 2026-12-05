@@ -78,8 +78,8 @@ const CompanyProfile = () => {
   return (
     <div className="min-h-screen bg-background py-12 px-6">
       <div className="container mx-auto max-w-3xl">
-        <div className="bg-card border border-border rounded-2xl p-6 sm:p-8 shadow-lg">
-          <h1 className="text-3xl font-bold mb-2">Company Profile</h1>
+        <div className="card-surface">
+          <h1 className="text-4xl font-medium mb-2">Company Profile</h1>
           <p className="text-muted-foreground mb-8">
             Tell us about your organisation to customise your assessment
           </p>
@@ -100,7 +100,7 @@ const CompanyProfile = () => {
                   className={errors.companyName ? 'border-error' : ''}
                 />
                 {errors.companyName && (
-                  <p className="text-sm text-error">{errors.companyName}</p>
+                  <p className="text-[15px] text-error">{errors.companyName}</p>
                 )}
               </div>
 
@@ -128,7 +128,7 @@ const CompanyProfile = () => {
                   </SelectContent>
                 </Select>
                 {errors.industry && (
-                  <p className="text-sm text-error">{errors.industry}</p>
+                  <p className="text-[15px] text-error">{errors.industry}</p>
                 )}
               </div>
 
@@ -154,7 +154,7 @@ const CompanyProfile = () => {
                   </SelectContent>
                 </Select>
                 {errors.companySize && (
-                  <p className="text-sm text-error">{errors.companySize}</p>
+                  <p className="text-[15px] text-error">{errors.companySize}</p>
                 )}
               </div>
 
@@ -182,7 +182,7 @@ const CompanyProfile = () => {
                   </SelectContent>
                 </Select>
                 {errors.financialYearEnd && (
-                  <p id="financialYearEnd-error" role="alert" className="text-sm text-error">{errors.financialYearEnd}</p>
+                  <p id="financialYearEnd-error" role="alert" className="text-[15px] text-error">{errors.financialYearEnd}</p>
                 )}
               </div>
 
@@ -206,7 +206,7 @@ const CompanyProfile = () => {
                   </SelectContent>
                 </Select>
                 {errors.currentMaturity && (
-                  <p className="text-sm text-error">{errors.currentMaturity}</p>
+                  <p className="text-[15px] text-error">{errors.currentMaturity}</p>
                 )}
               </div>
 
@@ -236,7 +236,7 @@ const CompanyProfile = () => {
                   className={errors.email ? 'border-error' : ''}
                 />
                 {errors.email && (
-                  <p className="text-sm text-error">{errors.email}</p>
+                  <p className="text-[15px] text-error">{errors.email}</p>
                 )}
               </div>
 
@@ -274,7 +274,7 @@ const CompanyProfile = () => {
               <Button
                 type="submit"
                 size="lg"
-                className="w-full sm:w-auto px-6 sm:px-8"
+                className="w-full sm:w-auto"
               >
                 <span>Begin Assessment</span>
                 <ArrowRight className="w-5 h-5 shrink-0" aria-hidden="true" />

@@ -39,7 +39,7 @@ export const ProgressBar = () => {
     <div className="sticky top-0 z-50 bg-background border-b shadow-sm">
       <div className="container mx-auto px-6 py-4">
         <div className="flex items-center justify-between mb-3">
-          <span className="text-sm font-semibold text-foreground">
+          <span className="text-[15px] font-semibold text-foreground">
             {answeredCount} of 25 questions complete | {percentage}%
           </span>
         </div>
@@ -56,7 +56,7 @@ export const ProgressBar = () => {
         <div className="flex items-center gap-2 mt-4 flex-wrap">
           <button
             onClick={handleProfileClick}
-            className="rounded-md bg-primary px-2 py-1 text-xs font-medium text-primary-foreground hover:bg-primary-hover hover:underline transition-colors cursor-pointer mr-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            className="rounded-sm px-1 py-1 text-[13px] font-medium text-accent underline underline-offset-4 hover:text-accent-hover transition-colors cursor-pointer mr-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           >
             Profile
           </button>
@@ -71,15 +71,15 @@ export const ProgressBar = () => {
             
             return (
               <div key={section.id} className="flex items-center gap-2">
-                <span className="text-muted-foreground text-xs">|</span>
+                <span className="text-muted-foreground text-[13px]">|</span>
                 <button
                   onClick={() => handleSectionClick(section.id)}
                   disabled={!isAccessible}
-                  className={`rounded-md px-2 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
-                    isCurrent ? 'bg-primary text-primary-foreground font-semibold hover:bg-primary-hover hover:underline cursor-pointer' :
-                    isComplete ? 'bg-primary text-primary-foreground hover:bg-primary-hover hover:underline cursor-pointer' :
-                    isAccessible ? 'bg-primary text-primary-foreground hover:bg-primary-hover hover:underline cursor-pointer' :
-                    'bg-muted text-muted-foreground cursor-not-allowed'
+                  className={`rounded-sm px-1 py-1 text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
+                    isCurrent ? 'text-accent font-semibold underline underline-offset-4 cursor-pointer' :
+                    isComplete ? 'text-foreground hover:text-accent hover:underline cursor-pointer' :
+                    isAccessible ? 'text-foreground hover:text-accent hover:underline cursor-pointer' :
+                    'rounded-full bg-muted px-2 text-muted-foreground opacity-20 cursor-not-allowed'
                   }`}
                 >
                   Section {section.id}

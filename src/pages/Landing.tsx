@@ -22,14 +22,14 @@ const Landing = () => {
   return (
     <div className="min-h-screen bg-background">
       {/* Hero Section */}
-      <section className="gradient-hero py-20 px-6">
+      <section className="bg-background py-20 px-6">
         <div className="container mx-auto max-w-6xl">
           <div className="max-w-3xl mx-auto text-center">
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-card border border-protecht-gold text-foreground rounded-full text-sm font-semibold mb-6">
+            <div className="inline-flex items-center gap-2 rounded-[50px] bg-pastel-indigo px-4 py-2 text-foreground text-[15px] font-semibold mb-6">
               Provision 29 now in force - first declarations in 2027
             </div>
             
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold mb-6 text-balance">
+            <h1 className="text-[36px] md:text-[52px] font-medium mb-6 text-balance">
               Is Your Organisation Ready for Its First Provision 29 Declaration?
             </h1>
             
@@ -43,7 +43,7 @@ const Landing = () => {
                   <Button 
                     size="lg" 
                     onClick={() => navigate(getResumeDestination(state))}
-                    className="w-full sm:w-auto h-auto text-base sm:text-lg px-6 sm:px-8 py-4 sm:py-6 shadow-lg hover:shadow-xl transition-all"
+                    className="w-full sm:w-auto text-base transition-colors"
                   >
                     <span>Resume Assessment ({completionPercentage}% Complete)</span>
                     <ArrowRight className="w-5 h-5 shrink-0" aria-hidden="true" />
@@ -52,12 +52,12 @@ const Landing = () => {
                     size="lg"
                     variant="outline"
                     onClick={() => setShowClearDialog(true)}
-                    className="w-full sm:w-auto h-auto text-base sm:text-lg px-6 sm:px-8 py-4 sm:py-6 border-2"
+                    className="w-full sm:w-auto text-base"
                   >
                     Start New Assessment
                   </Button>
                 </div>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-[15px] text-muted-foreground">
                   Starting a new assessment will clear your current progress
                 </p>
                 <AlertDialog.Root open={showClearDialog} onOpenChange={setShowClearDialog}>
@@ -65,9 +65,9 @@ const Landing = () => {
                     <AlertDialog.Overlay className="fixed inset-0 z-50 bg-foreground/50" />
                     <AlertDialog.Content
                       aria-describedby="start-new-assessment-description"
-                      className="fixed left-1/2 top-1/2 z-50 w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-xl border border-border bg-card p-6 shadow-xl focus:outline-none"
+                      className="fixed left-1/2 top-1/2 z-50 w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-[10px] border border-border bg-card p-6 shadow-card focus:outline-none"
                     >
-                      <AlertDialog.Title className="text-xl font-bold text-foreground">
+                      <AlertDialog.Title className="text-xl font-medium text-foreground">
                         Start a new assessment?
                       </AlertDialog.Title>
                       <AlertDialog.Description
@@ -96,7 +96,7 @@ const Landing = () => {
               <Button 
                 size="lg" 
                 onClick={() => navigate('/assessment/profile')}
-                className="w-full sm:w-auto h-auto text-base sm:text-lg px-6 sm:px-8 py-4 sm:py-6 shadow-lg hover:shadow-xl transition-all"
+                className="w-full sm:w-auto text-base transition-colors"
               >
                 <span>Start Free Assessment</span>
                 <ArrowRight className="w-5 h-5 shrink-0" aria-hidden="true" />
@@ -109,34 +109,34 @@ const Landing = () => {
       {/* Features Section */}
       <section className="py-20 px-6">
         <div className="container mx-auto max-w-6xl">
-          <h2 className="text-3xl font-bold text-center mb-12">What You Will Discover</h2>
+          <h2 className="text-4xl font-medium text-center mb-12">What You Will Discover</h2>
           
           <div className="grid md:grid-cols-3 gap-8">
-            <div className="bg-card border border-border rounded-xl p-6 hover:border-accent hover:shadow-lg transition-all">
-              <div className="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center mb-4">
-                <Shield className="w-6 h-6 text-accent" />
+            <div className="card-surface hover:border-accent">
+              <div className="w-12 h-12 rounded-[10px] bg-pastel-teal flex items-center justify-center mb-4">
+                <Shield className="w-6 h-6 text-foreground" />
               </div>
-              <h3 className="text-xl font-semibold mb-3">Material Controls Gap Analysis</h3>
+              <h3 className="text-[26px] font-medium mb-3">Material Controls Gap Analysis</h3>
               <p className="text-muted-foreground">
                 See how well your material controls are defined, linked to your principal risks and evidenced. Protecht's Provision 29 control library and risk-control mapping can help you document the controls your board decides are material.
               </p>
             </div>
 
-            <div className="bg-card border border-border rounded-xl p-6 hover:border-accent hover:shadow-lg transition-all">
-              <div className="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center mb-4">
-                <BarChart3 className="w-6 h-6 text-accent" />
+            <div className="card-surface hover:border-accent">
+              <div className="w-12 h-12 rounded-[10px] bg-pastel-peach flex items-center justify-center mb-4">
+                <BarChart3 className="w-6 h-6 text-foreground" />
               </div>
-              <h3 className="text-xl font-semibold mb-3">Board Readiness Score</h3>
+              <h3 className="text-[26px] font-medium mb-3">Board Readiness Score</h3>
               <p className="text-muted-foreground">
                 Test whether your board can explain how it reached its conclusion on material controls. Protecht's board reporting can bring together the evidence and assurance behind the declaration.
               </p>
             </div>
 
-            <div className="bg-card border border-border rounded-xl p-6 hover:border-accent hover:shadow-lg transition-all">
-              <div className="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center mb-4">
-                <Calendar className="w-6 h-6 text-accent" />
+            <div className="card-surface hover:border-accent">
+              <div className="w-12 h-12 rounded-[10px] bg-pastel-indigo flex items-center justify-center mb-4">
+                <Calendar className="w-6 h-6 text-foreground" />
               </div>
-              <h3 className="text-xl font-semibold mb-3">Declaration Cycle Roadmap</h3>
+              <h3 className="text-[26px] font-medium mb-3">Declaration Cycle Roadmap</h3>
               <p className="text-muted-foreground">
                 Prepare for this year's declaration and the next. Protecht's testing workflows across the three lines can capture the year-round monitoring evidence that supports the board's conclusion.
               </p>
@@ -146,17 +146,17 @@ const Landing = () => {
       </section>
 
       {/* Trust Indicators */}
-      <section className="py-12 px-6 bg-muted/30">
+      <section className="py-12 px-6 bg-secondary">
         <div className="container mx-auto max-w-6xl">
           <div className="flex flex-col sm:flex-row sm:flex-wrap lg:flex-nowrap justify-center items-stretch gap-4 lg:gap-6 text-center">
-            <div className="px-5 py-3 bg-card rounded-lg border border-border flex items-center justify-center">
-              <span className="text-sm font-semibold">About 10 minutes</span>
+            <div className="px-5 py-3 bg-card rounded-[10px] border border-border flex items-center justify-center">
+              <span className="text-[15px] font-semibold">About 10 minutes</span>
             </div>
-            <div className="px-5 py-3 bg-card rounded-lg border border-border flex items-center justify-center">
-              <span className="text-sm font-semibold">Aligned to the 2024 Code and FRC guidance (November 2026)</span>
+            <div className="px-5 py-3 bg-card rounded-[10px] border border-border flex items-center justify-center">
+              <span className="text-[15px] font-semibold">Aligned to the 2024 Code and FRC guidance (November 2026)</span>
             </div>
-            <div className="px-5 py-3 bg-card rounded-lg border border-border flex items-center justify-center">
-              <span className="text-sm font-semibold">Developed by Zia Rezvi ACMA CGMA</span>
+            <div className="px-5 py-3 bg-card rounded-[10px] border border-border flex items-center justify-center">
+              <span className="text-[15px] font-semibold">Developed by Zia Rezvi ACMA CGMA</span>
             </div>
           </div>
         </div>
@@ -178,11 +178,11 @@ const Landing = () => {
                 <a href="https://www.linkedin.com/in/ziarezv/" target="_blank" rel="noopener noreferrer" className="text-link">LinkedIn</a>
               </span>
             </p>
-            <p className="text-sm text-muted-foreground mb-4">
+            <p className="text-[15px] text-muted-foreground mb-4">
               This is a self-assessment for guidance only. It is not legal advice and does not confirm compliance with the UK Corporate Governance Code. Protecht ERM is a product of Protecht Group.
             </p>
-            <p className="text-sm text-muted-foreground mb-4">© 2026 Accelerated Growth Consulting Ltd</p>
-            <div className="flex flex-col sm:flex-row sm:flex-wrap items-center justify-center gap-3 sm:gap-6 text-sm text-muted-foreground">
+            <p className="text-[15px] text-muted-foreground mb-4">© 2026 Accelerated Growth Consulting Ltd</p>
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-center justify-center gap-3 sm:gap-6 text-[15px] text-muted-foreground">
               <Link to="/privacy-policy" className="text-link">Privacy Policy</Link>
               <span className="hidden sm:inline" aria-hidden="true">|</span>
               <Link to="/about-assessment" className="text-link">About This Assessment</Link>
