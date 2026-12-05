@@ -16,8 +16,8 @@ const AssessmentSection = () => {
   const section = sections.find(s => s.id === sectionNumber);
   
   useEffect(() => {
-    setCurrentSection(sectionNumber);
-  }, [sectionNumber, setCurrentSection]);
+    if (state.currentSection !== sectionNumber) setCurrentSection(sectionNumber);
+  }, [sectionNumber, state.currentSection, setCurrentSection]);
 
   if (!section) {
     navigate('/');
@@ -76,6 +76,12 @@ const AssessmentSection = () => {
             Answer all 5 questions to proceed to the next section
           </p>
         </div>
+
+        <aside aria-labelledby="why-this-matters" className="mb-8 rounded-lg bg-secondary p-6 text-secondary-foreground">
+          <h2 id="why-this-matters" className="mb-3 text-xl font-semibold">Why this matters</h2>
+          <p className="text-base leading-relaxed">{section.whyThisMatters}</p>
+          <p className="mt-3 text-sm leading-relaxed">Source: {section.source}</p>
+        </aside>
 
         <div className="space-y-6 mb-12">
           {section.questions.map((question, index) => (

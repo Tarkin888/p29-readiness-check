@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import { sections, sanitiseSavedAnswers } from '@/data/questions';
 
 export interface CompanyProfile {
   companyName: string;
@@ -50,7 +51,21 @@ export const AssessmentProvider: React.FC<{ children: ReactNode }> = ({ children
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved) {
       try {
-        return JSON.parse(saved);
+        const parsed = JSON.parse(saved);
+        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return initialState;
+        const answers = sanitiseSavedAnswers(parsed.answers);
+        const completedSections = sections
+          .filter(section => Array.isArray(parsed.completedSections)
+            && parsed.completedSections.includes(section.id)
+            && section.questions.every(question => answers[question.id] !== undefined))
+          .map(section => section.id);
+        return {
+          companyProfile: parsed.companyProfile ?? null,
+          answers,
+          currentSection: sections.some(section => section.id === parsed.currentSection)
+            ? parsed.currentSection : 1,
+          completedSections,
+        };
       } catch {
         return initialState;
       }
@@ -68,6 +83,8 @@ export const AssessmentProvider: React.FC<{ children: ReactNode }> = ({ children
   };
 
   const setAnswer = (questionId: string, value: number) => {
+    const question = sections.flatMap(section => section.questions).find(question => question.id === questionId);
+    if (!question?.options.some(option => option.value === value)) return;
     setState(prev => ({
       ...prev,
       answers: { ...prev.answers, [questionId]: value }

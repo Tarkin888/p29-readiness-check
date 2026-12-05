@@ -1,4 +1,7 @@
 # Content update
+- [x] Replace the 25 questions and add the five sourced Why this matters panels.
+- [x] Clear saved answers without a valid current option while retaining valid progress.
+- [x] Test question structure, scoring, saved-answer validation and the full assessment flow.
 - [x] Update existing landing, results, assessment and report wording without changing layout, colours or scoring.
 - [x] Update page metadata.
 - [x] Verify existing pages and assessment results (all 25 answers at 3 retain a 75% score).
