@@ -1,8 +1,8 @@
 import { jsPDF } from 'jspdf';
-import { getGapRecommendation } from '@/utils/scoring';
-import type { DomainScore, MaturityLevel } from '@/utils/scoring';
-import { formatDeclarationDate, getReportingTimeline } from '@/utils/reportingTimeline';
-import { getReportingTimelineMessages, NO_PRIORITY_GAPS_MESSAGE, RESULTS_DISCLAIMER_AND_SOURCES } from '@/utils/resultsContent';
+import { getGapRecommendation } from './scoring';
+import type { DomainScore, MaturityLevel } from './scoring';
+import { formatDeclarationDate, getReportingTimeline } from './reportingTimeline';
+import { getReportingTimelineMessages, NO_PRIORITY_GAPS_MESSAGE, RESULTS_DISCLAIMER_AND_SOURCES } from './resultsContent';
 
 interface ResultsPdfData {
   companyName: string;
@@ -20,7 +20,7 @@ const safeCompanyName = (companyName: string) =>
 export const getResultsPdfFilename = (companyName: string, assessmentDate = new Date()): string =>
   `Provision-29-Readiness-Results-${safeCompanyName(companyName)}-${assessmentDate.toISOString().slice(0, 10)}.pdf`;
 
-export const downloadResultsPdf = (data: ResultsPdfData): void => {
+export const buildResultsPdf = (data: ResultsPdfData): jsPDF => {
   const assessmentDate = data.assessmentDate ?? new Date();
   const doc = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
   const margin = 18;
@@ -28,14 +28,35 @@ export const downloadResultsPdf = (data: ResultsPdfData): void => {
   const contentWidth = pageWidth - margin * 2;
   const contentBottom = 270;
   const darkText: [number, number, number] = [30, 41, 59];
+  const headerTitle = 'Provision 29 Readiness Results';
+  const companyLabel = data.companyName.trim();
   let y = margin;
 
-  doc.setProperties({ title: 'Provision 29 Readiness Results', author: 'Protecht + Zia Rezvi' });
+  doc.setProperties({ title: headerTitle, author: 'Protecht + Zia Rezvi' });
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(10);
+  const headerCompanyLines = doc.splitTextToSize(companyLabel, contentWidth) as string[];
+  const continuationHeaderRuleY = 14 + 4.8 + headerCompanyLines.length * 4.5 + 1.5;
+  const continuationStartY = continuationHeaderRuleY + 7;
+
+  const drawContinuationHeader = () => {
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(10);
+    doc.setTextColor(...darkText);
+    doc.text(headerTitle, margin, 14);
+    doc.setFont('helvetica', 'normal');
+    headerCompanyLines.forEach((line, index) => {
+      doc.text(line, margin, 18.8 + index * 4.5);
+    });
+    doc.setDrawColor(220, 225, 232);
+    doc.line(margin, continuationHeaderRuleY, pageWidth - margin, continuationHeaderRuleY);
+  };
 
   const ensureSpace = (height: number) => {
     if (y + height > contentBottom) {
       doc.addPage();
-      y = margin;
+      drawContinuationHeader();
+      y = continuationStartY;
     }
   };
 
@@ -51,6 +72,9 @@ export const downloadResultsPdf = (data: ResultsPdfData): void => {
     const lines = doc.splitTextToSize(text, contentWidth) as string[];
     lines.forEach((line) => {
       ensureSpace(lineHeight);
+      doc.setFont('helvetica', options.style ?? 'normal');
+      doc.setFontSize(size);
+      doc.setTextColor(...darkText);
       doc.text(line, margin, y);
       y += lineHeight;
     });
@@ -68,7 +92,7 @@ export const downloadResultsPdf = (data: ResultsPdfData): void => {
     writeText(text, { after: 3 });
   };
 
-  writeText('Provision 29 Readiness Results', { size: 20, style: 'bold', after: 4, lineHeight: 8 });
+  writeText(headerTitle, { size: 20, style: 'bold', after: 4, lineHeight: 8 });
   writeText(`Company: ${data.companyName}`, { size: 11, after: 1 });
   writeText(`Date: ${formatDeclarationDate(assessmentDate)}`, { size: 11, after: 6 });
 
@@ -133,5 +157,11 @@ export const downloadResultsPdf = (data: ResultsPdfData): void => {
     doc.text(`Page ${page} of ${pageCount}`, pageWidth - margin, 287, { align: 'right' });
   }
 
+  return doc;
+};
+
+export const downloadResultsPdf = (data: ResultsPdfData): void => {
+  const assessmentDate = data.assessmentDate ?? new Date();
+  const doc = buildResultsPdf(data);
   doc.save(getResultsPdfFilename(data.companyName, assessmentDate));
 };

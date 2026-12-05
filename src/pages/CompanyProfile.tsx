@@ -31,6 +31,10 @@ const CompanyProfile = () => {
 
   const [errors, setErrors] = useState<Record<string, string>>({});
 
+  const clearFieldError = (field: string) => {
+    setErrors(prev => (prev[field] ? { ...prev, [field]: '' } : prev));
+  };
+
   const validate = () => {
     const newErrors: Record<string, string> = {};
 
@@ -71,13 +75,6 @@ const CompanyProfile = () => {
     }
   };
 
-  const isValid = formData.companyName.trim().length >= 3 &&
-                  Boolean(formData.industry) &&
-                  Boolean(formData.companySize) &&
-                  Boolean(formData.financialYearEnd) &&
-                  Boolean(formData.currentMaturity) &&
-                  /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim());
-
   return (
     <div className="min-h-screen bg-background py-12 px-6">
       <div className="container mx-auto max-w-3xl">
@@ -87,7 +84,7 @@ const CompanyProfile = () => {
             Tell us about your organisation to customise your assessment
           </p>
 
-          <form onSubmit={handleSubmit} className="space-y-6">
+          <form onSubmit={handleSubmit} noValidate className="space-y-6">
             <div className="grid md:grid-cols-2 gap-6">
               <div className="space-y-2">
                 <Label htmlFor="companyName">Company Name *</Label>
@@ -96,7 +93,10 @@ const CompanyProfile = () => {
                   placeholder="Your Organisation"
                   maxLength={200}
                   value={formData.companyName}
-                  onChange={(e) => setFormData({ ...formData, companyName: e.target.value })}
+                  onChange={(e) => {
+                    setFormData({ ...formData, companyName: e.target.value });
+                    clearFieldError('companyName');
+                  }}
                   className={errors.companyName ? 'border-error' : ''}
                 />
                 {errors.companyName && (
@@ -106,7 +106,13 @@ const CompanyProfile = () => {
 
               <div className="space-y-2">
                 <Label htmlFor="industry">Industry Sector *</Label>
-                <Select value={formData.industry} onValueChange={(value) => setFormData({ ...formData, industry: value })}>
+                <Select
+                  value={formData.industry}
+                  onValueChange={(value) => {
+                    setFormData({ ...formData, industry: value });
+                    clearFieldError('industry');
+                  }}
+                >
                   <SelectTrigger id="industry" className={errors.industry ? 'border-error' : ''}>
                     <SelectValue placeholder="Select industry" />
                   </SelectTrigger>
@@ -128,7 +134,13 @@ const CompanyProfile = () => {
 
               <div className="space-y-2">
                 <Label htmlFor="companySize">Company Size *</Label>
-                <Select value={formData.companySize} onValueChange={(value) => setFormData({ ...formData, companySize: value })}>
+                <Select
+                  value={formData.companySize}
+                  onValueChange={(value) => {
+                    setFormData({ ...formData, companySize: value });
+                    clearFieldError('companySize');
+                  }}
+                >
                   <SelectTrigger id="companySize" className={errors.companySize ? 'border-error' : ''}>
                     <SelectValue placeholder="Select size" />
                   </SelectTrigger>
@@ -148,8 +160,19 @@ const CompanyProfile = () => {
 
               <div className="space-y-2">
                 <Label htmlFor="financialYearEnd">Financial Year-End *</Label>
-                <Select value={formData.financialYearEnd} onValueChange={(value) => setFormData({ ...formData, financialYearEnd: value })}>
-                  <SelectTrigger id="financialYearEnd" className={errors.financialYearEnd ? 'border-error' : ''}>
+                <Select
+                  value={formData.financialYearEnd}
+                  onValueChange={(value) => {
+                    setFormData({ ...formData, financialYearEnd: value });
+                    clearFieldError('financialYearEnd');
+                  }}
+                >
+                  <SelectTrigger
+                    id="financialYearEnd"
+                    aria-invalid={Boolean(errors.financialYearEnd)}
+                    aria-describedby={errors.financialYearEnd ? 'financialYearEnd-error' : undefined}
+                    className={errors.financialYearEnd ? 'border-error' : ''}
+                  >
                     <SelectValue placeholder="Select month" />
                   </SelectTrigger>
                   <SelectContent>
@@ -159,13 +182,19 @@ const CompanyProfile = () => {
                   </SelectContent>
                 </Select>
                 {errors.financialYearEnd && (
-                  <p className="text-sm text-error">{errors.financialYearEnd}</p>
+                  <p id="financialYearEnd-error" role="alert" className="text-sm text-error">{errors.financialYearEnd}</p>
                 )}
               </div>
 
               <div className="space-y-2">
                 <Label htmlFor="currentMaturity">Current GRC Maturity *</Label>
-                <Select value={formData.currentMaturity} onValueChange={(value) => setFormData({ ...formData, currentMaturity: value })}>
+                <Select
+                  value={formData.currentMaturity}
+                  onValueChange={(value) => {
+                    setFormData({ ...formData, currentMaturity: value });
+                    clearFieldError('currentMaturity');
+                  }}
+                >
                   <SelectTrigger id="currentMaturity" className={errors.currentMaturity ? 'border-error' : ''}>
                     <SelectValue placeholder="Select maturity" />
                   </SelectTrigger>
@@ -200,7 +229,10 @@ const CompanyProfile = () => {
                   placeholder="your.email@company.com"
                   maxLength={254}
                   value={formData.email}
-                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                  onChange={(e) => {
+                    setFormData({ ...formData, email: e.target.value });
+                    clearFieldError('email');
+                  }}
                   className={errors.email ? 'border-error' : ''}
                 />
                 {errors.email && (
@@ -242,7 +274,6 @@ const CompanyProfile = () => {
               <Button
                 type="submit"
                 size="lg"
-                disabled={!isValid}
                 className="w-full sm:w-auto px-6 sm:px-8"
               >
                 <span>Begin Assessment</span>

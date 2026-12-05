@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { sections } from '../data/questions';
 import {
   buildLeadPayload,
+  getDemoReturnDestination,
   getFirstIncompleteSection,
   getResumeDestination,
   hasCompletedAssessment,
@@ -59,6 +60,24 @@ test('resume destination goes to results when complete and profile or current se
   assert.equal(
     getResumeDestination({ ...state, answers: incompleteAnswers, currentSection: 3 }),
     '/assessment/section/3',
+  );
+});
+
+test('demo return destination goes to results when complete, first incomplete section in progress, and home with no progress', () => {
+  assert.equal(getDemoReturnDestination(state), '/results');
+  assert.equal(
+    getDemoReturnDestination({ ...state, companyProfile: null, answers: {}, currentSection: 1, completedSections: [] }),
+    '/',
+  );
+  const missingQ7 = { ...allAnswers };
+  delete missingQ7.q7;
+  assert.equal(
+    getDemoReturnDestination({ ...state, answers: missingQ7, currentSection: 5 }),
+    '/assessment/section/2',
+  );
+  assert.equal(
+    getDemoReturnDestination({ ...state, answers: {}, currentSection: 1, completedSections: [] }),
+    '/assessment/section/1',
   );
 });
 

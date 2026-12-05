@@ -83,7 +83,11 @@ export const AssessmentProvider: React.FC<{ children: ReactNode }> = ({ children
   });
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    if (state.companyProfile !== null || Object.keys(state.answers).length > 0) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } else {
+      localStorage.removeItem(STORAGE_KEY);
+    }
   }, [state]);
 
   const setCompanyProfile = (profile: CompanyProfile) => {
@@ -150,11 +154,11 @@ export const AssessmentProvider: React.FC<{ children: ReactNode }> = ({ children
   };
 
   const clearAssessment = () => {
-    setState(createInitialState());
     localStorage.removeItem(STORAGE_KEY);
     localStorage.removeItem(PROFILE_KEY);
     localStorage.removeItem(LEAD_SUBMISSION_KEY);
     localStorage.removeItem('p29_lead_captured');
+    setState(createInitialState());
   };
 
   return (

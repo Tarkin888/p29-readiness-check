@@ -20,6 +20,14 @@ export const getResumeDestination = (state: AssessmentState): string => {
   return `/assessment/section/${state.currentSection}`;
 };
 
+export const getDemoReturnDestination = (state: AssessmentState): string => {
+  const hasSavedProgress = state.companyProfile !== null || Object.keys(state.answers).length > 0;
+  if (!hasSavedProgress) return '/';
+  if (hasCompletedAssessment(state.answers)) return '/results';
+  const firstIncompleteSection = getFirstIncompleteSection(state.answers);
+  return firstIncompleteSection !== null ? `/assessment/section/${firstIncompleteSection}` : '/results';
+};
+
 export const shouldSubmitLead = (
   answers: AssessmentState['answers'],
   assessmentId: string,

@@ -54,7 +54,7 @@ All colors MUST be HSL.
     /* Accessible maturity text shades; brighter tones remain on rings and bars. */
     --maturity-initial-text: 0.00000000 73.70892019% 41.76470588%;
     --maturity-developing-text: 17.47252747 88.34951456% 40.39215686%;
-    --maturity-defined-text: 25.96491228 90.47619048% 37.05882353%;
+    --maturity-defined-text: 22.72727273 82.5% 31.37254902%;
     --maturity-managed-text: 142.42990654 71.81208054% 29.21568627%;
     --maturity-optimised-text: 142.78481013 64.22764228% 24.11764706%;
 

@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { ResultsDashboard } from '@/components/ResultsDashboard';
+import { useAssessment } from '@/context/AssessmentContext';
+import { getDemoReturnDestination } from '@/utils/leadSubmission';
 import { getMaturityLevel, getPriorityGaps } from '@/utils/scoring';
 import type { DomainScore } from '@/utils/scoring';
 import { getReportingTimeline } from '@/utils/reportingTimeline';
@@ -17,9 +19,11 @@ const demoSectionScores: DomainScore[] = [
 const demoPercentage = 65;
 
 const DemoResults = () => {
+  const { state } = useAssessment();
   const maturity = getMaturityLevel(demoPercentage);
   const priorityGaps = getPriorityGaps(demoSectionScores);
   const timeline = getReportingTimeline('Not sure');
+  const returnDestination = getDemoReturnDestination(state);
 
   return (
     <div className="min-h-screen bg-background">
@@ -52,7 +56,7 @@ const DemoResults = () => {
               asChild
               className="w-full sm:w-auto h-auto min-h-12 py-4 px-6 sm:px-8 text-base"
             >
-              <Link to="/">
+              <Link to={returnDestination}>
                 <ArrowLeft className="w-5 h-5 shrink-0" aria-hidden="true" />
                 <span>Return to Assessment</span>
               </Link>

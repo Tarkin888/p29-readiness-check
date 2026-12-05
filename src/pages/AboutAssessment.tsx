@@ -111,36 +111,36 @@ const AboutAssessment = () => {
               <div className="flex items-center gap-4 p-3 bg-card border border-border rounded-lg">
                 <div className="w-3 h-3 rounded-full bg-[hsl(var(--maturity-initial))]"></div>
                 <div>
-                  <span className="font-semibold">Initial (0-20%)</span>
-                  <span className="text-muted-foreground ml-2">- Foundations not yet in place</span>
+                  <span className="font-semibold">Initial (0-20%)</span>{' '}
+                  <span className="text-muted-foreground">- Foundations not yet in place</span>
                 </div>
               </div>
               <div className="flex items-center gap-4 p-3 bg-card border border-border rounded-lg">
                 <div className="w-3 h-3 rounded-full bg-[hsl(var(--maturity-developing))]"></div>
                 <div>
-                  <span className="font-semibold">Developing (21-40%)</span>
-                  <span className="text-muted-foreground ml-2">- Basic processes in place, significant gaps remain</span>
+                  <span className="font-semibold">Developing (21-40%)</span>{' '}
+                  <span className="text-muted-foreground">- Basic processes in place, significant gaps remain</span>
                 </div>
               </div>
               <div className="flex items-center gap-4 p-3 bg-card border border-border rounded-lg">
                 <div className="w-3 h-3 rounded-full bg-[hsl(var(--maturity-defined))]"></div>
                 <div>
-                  <span className="font-semibold">Defined (41-60%)</span>
-                  <span className="text-muted-foreground ml-2">- Documented processes, gaps in evidence or board reporting</span>
+                  <span className="font-semibold">Defined (41-60%)</span>{' '}
+                  <span className="text-muted-foreground">- Documented processes, gaps in evidence or board reporting</span>
                 </div>
               </div>
               <div className="flex items-center gap-4 p-3 bg-card border border-border rounded-lg">
                 <div className="w-3 h-3 rounded-full bg-[hsl(var(--maturity-managed))]"></div>
                 <div>
-                  <span className="font-semibold">Managed (61-80%)</span>
-                  <span className="text-muted-foreground ml-2">- Well-evidenced processes, declaration process being tested</span>
+                  <span className="font-semibold">Managed (61-80%)</span>{' '}
+                  <span className="text-muted-foreground">- Well-evidenced processes, declaration process being tested</span>
                 </div>
               </div>
               <div className="flex items-center gap-4 p-3 bg-card border border-border rounded-lg">
                 <div className="w-3 h-3 rounded-full bg-[hsl(var(--maturity-optimised))]"></div>
                 <div>
-                  <span className="font-semibold">Optimised (81-100%)</span>
-                  <span className="text-muted-foreground ml-2">- Embedded, evidenced and sustained across declaration cycles</span>
+                  <span className="font-semibold">Optimised (81-100%)</span>{' '}
+                  <span className="text-muted-foreground">- Embedded, evidenced and sustained across declaration cycles</span>
                 </div>
               </div>
             </div>

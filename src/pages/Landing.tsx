@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import * as AlertDialog from '@radix-ui/react-alert-dialog';
 import { Button } from '@/components/ui/button';
 import { Shield, BarChart3, Calendar, ArrowRight } from 'lucide-react';
 import { useNavigate, Link } from 'react-router-dom';
@@ -7,11 +9,13 @@ import { getResumeDestination } from '@/utils/leadSubmission';
 const Landing = () => {
   const navigate = useNavigate();
   const { state, getCompletionPercentage, clearAssessment } = useAssessment();
+  const [showClearDialog, setShowClearDialog] = useState(false);
   const hasExistingData = state.companyProfile !== null || Object.keys(state.answers).length > 0;
   const completionPercentage = getCompletionPercentage();
 
-  const handleStartNew = () => {
+  const handleConfirmStartNew = () => {
     clearAssessment();
+    setShowClearDialog(false);
     navigate('/assessment/profile');
   };
 
@@ -47,7 +51,7 @@ const Landing = () => {
                   <Button 
                     size="lg"
                     variant="outline"
-                    onClick={handleStartNew}
+                    onClick={() => setShowClearDialog(true)}
                     className="w-full sm:w-auto h-auto text-base sm:text-lg px-6 sm:px-8 py-4 sm:py-6 border-2"
                   >
                     Start New Assessment
@@ -56,6 +60,37 @@ const Landing = () => {
                 <p className="text-sm text-muted-foreground">
                   Starting a new assessment will clear your current progress
                 </p>
+                <AlertDialog.Root open={showClearDialog} onOpenChange={setShowClearDialog}>
+                  <AlertDialog.Portal>
+                    <AlertDialog.Overlay className="fixed inset-0 z-50 bg-foreground/50" />
+                    <AlertDialog.Content
+                      aria-describedby="start-new-assessment-description"
+                      className="fixed left-1/2 top-1/2 z-50 w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-xl border border-border bg-card p-6 shadow-xl focus:outline-none"
+                    >
+                      <AlertDialog.Title className="text-xl font-bold text-foreground">
+                        Start a new assessment?
+                      </AlertDialog.Title>
+                      <AlertDialog.Description
+                        id="start-new-assessment-description"
+                        className="mt-3 text-base text-muted-foreground"
+                      >
+                        This will clear your current answers and results from this device.
+                      </AlertDialog.Description>
+                      <div className="mt-6 flex flex-col-reverse sm:flex-row sm:justify-end gap-3">
+                        <AlertDialog.Cancel asChild>
+                          <Button type="button" variant="outline" className="w-full sm:w-auto text-base">
+                            Cancel
+                          </Button>
+                        </AlertDialog.Cancel>
+                        <AlertDialog.Action asChild>
+                          <Button type="button" onClick={handleConfirmStartNew} className="w-full sm:w-auto text-base">
+                            Clear and start again
+                          </Button>
+                        </AlertDialog.Action>
+                      </div>
+                    </AlertDialog.Content>
+                  </AlertDialog.Portal>
+                </AlertDialog.Root>
               </div>
             ) : (
               <Button 
