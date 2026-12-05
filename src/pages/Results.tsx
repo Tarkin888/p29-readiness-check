@@ -5,7 +5,7 @@ import { sections } from '@/data/questions';
 import { Button } from '@/components/ui/button';
 import { CircularProgress } from '@/components/CircularProgress';
 import { LeadCaptureModal } from '@/components/LeadCaptureModal';
-import { getMaturityLevel, getUrgencyMessage, calculateDaysUntil2026, getPriorityGaps, getGapRecommendation } from '@/utils/scoring';
+import { getMaturityLevel, getUrgencyMessage, getPriorityGaps, getGapRecommendation } from '@/utils/scoring';
 import { Download, Calendar, ExternalLink, ArrowRight } from 'lucide-react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell } from 'recharts';
 
@@ -23,8 +23,6 @@ const Results = () => {
   const percentage = Math.round((totalScore / 100) * 100);
   const maturity = getMaturityLevel(percentage);
   const urgency = getUrgencyMessage(percentage);
-  const daysUntil2026 = calculateDaysUntil2026();
-  const monthsRemaining = Math.floor(daysUntil2026 / 30);
 
   const sectionScores = sections.map(section => ({
     name: section.name,
@@ -142,29 +140,29 @@ const Results = () => {
           </div>
         </div>
 
-        {/* 2026 Countdown */}
+        {/* Declaration cycle */}
         <div className="mb-16 bg-card border border-border rounded-xl p-8">
           <div className="flex items-start gap-6">
             <div className="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
               <Calendar className="w-10 h-10 text-primary" />
             </div>
             <div className="flex-1">
-              <h2 className="text-2xl font-bold mb-2">Provision 29 Deadline: 1 January 2026</h2>
+              <h2 className="text-2xl font-bold mb-2">Provision 29 Now in Force</h2>
               <div className="flex gap-6 mb-4">
                 <div>
-                  <div className="text-3xl font-bold text-primary">{daysUntil2026}</div>
-                  <div className="text-sm text-muted-foreground">days remaining</div>
+                  <div className="text-3xl font-bold text-primary">1 January 2026</div>
+                  <div className="text-sm text-muted-foreground">financial years beginning on or after</div>
                 </div>
                 <div>
-                  <div className="text-3xl font-bold text-primary">{monthsRemaining}</div>
-                  <div className="text-sm text-muted-foreground">months remaining</div>
+                  <div className="text-3xl font-bold text-primary">Early 2027</div>
+                  <div className="text-sm text-muted-foreground">first declarations in annual reports</div>
                 </div>
               </div>
               <p className={`font-semibold ${urgency.color}`}>
                 {urgency.emoji} {urgency.message}
               </p>
               <p className="text-sm text-muted-foreground mt-2">
-                Your Provision 29 declaration is due 1 January 2026. The board must declare confidence in the effectiveness of internal controls.
+                Provision 29 applies to financial years beginning on or after 1 January 2026. The board declares whether the company's material controls were effective as at the balance sheet date. The declaration cycle repeats every year.
               </p>
             </div>
           </div>

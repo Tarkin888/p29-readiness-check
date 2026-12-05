@@ -73,7 +73,7 @@ export const sections: Section[] = [
           { value: 0, label: "No alignment to standards" },
           { value: 1, label: "Partially aligned to COSO or ISO 31000" },
           { value: 2, label: "Aligned to COSO or ISO 31000" },
-          { value: 3, label: "Aligned with external validation/audit" },
+          { value: 3, label: "Aligned with independent assurance commissioned by the board" },
           { value: 4, label: "Fully integrated with Provision 29 requirements" },
         ],
       },
@@ -99,7 +99,7 @@ export const sections: Section[] = [
         id: "q7",
         text: "How many material controls have you identified across financial, operational, reporting, and compliance domains?",
         options: [
-          { value: 0, label: "Haven't started identification" },
+          { value: 0, label: "Have not started identification" },
           { value: 1, label: "Less than 10 controls identified" },
           { value: 2, label: "10-25 controls identified" },
           { value: 3, label: "25-50 controls identified" },
@@ -124,7 +124,7 @@ export const sections: Section[] = [
           { value: 0, label: "No validation process" },
           { value: 1, label: "Management self-assessment only" },
           { value: 2, label: "Internal Audit validation" },
-          { value: 3, label: "External audit or consultant validation" },
+          { value: 3, label: "Independent assurance commissioned by the board" },
           { value: 4, label: "Multi-layer validation including board review" },
         ],
       },
@@ -316,7 +316,7 @@ export const sections: Section[] = [
       },
       {
         id: "q25",
-        text: "Is your Audit Committee prepared to support the board's 2026 Provision 29 declaration?",
+        text: "Is your Audit Committee prepared to support the board's first Provision 29 declaration?",
         options: [
           { value: 0, label: "Not prepared" },
           { value: 1, label: "Early planning stages" },

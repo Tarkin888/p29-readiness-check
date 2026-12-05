@@ -176,7 +176,7 @@ export const LeadCaptureModal = ({ open, onClose }: LeadCaptureModalProps) => {
 
             <div className="flex items-center gap-2 text-xs text-muted-foreground pt-2">
               <Lock className="w-4 h-4" />
-              <span>Your email is secure and won't be shared without your consent.</span>
+              <span>Your email is secure and will not be shared without your consent.</span>
             </div>
           </form>
         </div>

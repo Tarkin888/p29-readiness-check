@@ -10,7 +10,7 @@ export const getMaturityLevel = (percentage: number): MaturityLevel => {
     return {
       name: 'Initial',
       color: 'hsl(var(--maturity-initial))',
-      description: 'Immediate Action Required',
+      description: 'Foundations not yet in place',
       textColor: 'text-maturity-initial'
     };
   }
@@ -18,7 +18,7 @@ export const getMaturityLevel = (percentage: number): MaturityLevel => {
     return {
       name: 'Developing',
       color: 'hsl(var(--maturity-developing))',
-      description: 'Significant Gaps Exist',
+      description: 'Basic processes in place, significant gaps remain',
       textColor: 'text-maturity-developing'
     };
   }
@@ -26,7 +26,7 @@ export const getMaturityLevel = (percentage: number): MaturityLevel => {
     return {
       name: 'Defined',
       color: 'hsl(var(--maturity-defined))',
-      description: 'Good Progress, More Work Needed',
+      description: 'Documented processes, gaps in evidence or board reporting',
       textColor: 'text-maturity-defined'
     };
   }
@@ -34,14 +34,14 @@ export const getMaturityLevel = (percentage: number): MaturityLevel => {
     return {
       name: 'Managed',
       color: 'hsl(var(--maturity-managed))',
-      description: 'Strong Position, Minor Enhancements',
+      description: 'Well-evidenced processes, declaration process being tested',
       textColor: 'text-maturity-managed'
     };
   }
   return {
     name: 'Optimised',
     color: 'hsl(var(--maturity-optimised))',
-    description: 'Provision 29 Ready',
+    description: 'Embedded, evidenced and sustained across declaration cycles',
     textColor: 'text-maturity-optimised'
   };
 };
@@ -49,28 +49,28 @@ export const getMaturityLevel = (percentage: number): MaturityLevel => {
 export const getUrgencyMessage = (percentage: number): { emoji: string; message: string; color: string } => {
   if (percentage < 40) {
     return {
-      emoji: '🔴',
-      message: 'CRITICAL: Your current position requires 9-12 months minimum. Begin immediately.',
+      emoji: '',
+      message: 'CRITICAL: Prioritise the foundations and evidence needed for your first declaration.',
       color: 'text-error'
     };
   }
   if (percentage < 60) {
     return {
-      emoji: '🟠',
-      message: 'IMPORTANT: You have 6-9 months to close gaps. Create an action plan now.',
+      emoji: '',
+      message: 'IMPORTANT: Create an action plan to close gaps before your balance sheet date.',
       color: 'text-warning'
     };
   }
   if (percentage < 80) {
     return {
-      emoji: '🟡',
-      message: 'MANAGEABLE: With 3-6 months focused effort, you can achieve confidence.',
+      emoji: '',
+      message: 'MANAGEABLE: Focus on evidence and board reporting for your declaration.',
       color: 'text-maturity-defined'
     };
   }
   return {
-    emoji: '🟢',
-    message: 'WELL POSITIONED: Use remaining time for final validation and board preparation.',
+    emoji: '',
+    message: 'WELL POSITIONED: Test the declaration process and sustain evidence across annual cycles.',
     color: 'text-success'
   };
 };
@@ -105,7 +105,7 @@ export const getGapRecommendation = (sectionName: string, percentage: number) =>
     },
     'Monitoring & Testing': {
       recommendation: 'Establish automated testing schedule with evidence repository',
-      solution: 'Automated Testing & Structured Assurance across three lines of defence captures the necessary evidence to prove ongoing effectiveness.',
+      solution: 'Testing and structured assurance across the three lines can capture evidence to support the board\'s conclusion on material controls.',
       implementation: 'Protecht\'s testing workflows integrate with your existing controls, eliminating manual evidence gathering and spreadsheet reconciliation.',
       timeline: '6-10 weeks'
     },
@@ -118,7 +118,7 @@ export const getGapRecommendation = (sectionName: string, percentage: number) =>
     'Audit Committee Engagement': {
       recommendation: 'Establish integrated risk monitoring and committee reporting',
       solution: 'Integrated Risk-in-Motion (RiM) View connects controls with KRIs, incidents, issues, and actions in a single aggregated view.',
-      implementation: 'Protecht ensures your Audit Committee has a holistic, dynamic assessment of control effectiveness—exactly what Provision 29 demands.',
+      implementation: 'Protecht ensures your Audit Committee has a holistic, dynamic assessment of material control effectiveness - supporting the board\'s conclusion for Provision 29.',
       timeline: '4-8 weeks'
     }
   };

@@ -21,15 +21,15 @@ const Landing = () => {
         <div className="container mx-auto max-w-6xl">
           <div className="max-w-3xl mx-auto text-center">
             <div className="inline-flex items-center gap-2 px-4 py-2 bg-accent/10 text-accent rounded-full text-sm font-semibold mb-6">
-              January 2026 Deadline Approaching
+              Provision 29 now in force - first declarations in 2027
             </div>
             
             <h1 className="text-5xl md:text-6xl font-bold mb-6 text-balance">
-              Is Your Organisation Ready for Provision 29?
+              Is Your Organisation Ready for Its First Provision 29 Declaration?
             </h1>
             
             <p className="text-xl text-muted-foreground mb-8 text-balance">
-              Assess your material controls framework in 10 minutes. Get instant readiness score, gap analysis, and implementation roadmap.
+              Assess your material controls framework in about 10 minutes. Get an instant readiness score, gap analysis and next steps for your declaration.
             </p>
 
             {hasExistingData ? (
@@ -80,7 +80,7 @@ const Landing = () => {
       {/* Features Section */}
       <section className="py-20 px-6">
         <div className="container mx-auto max-w-6xl">
-          <h2 className="text-3xl font-bold text-center mb-12">What You'll Discover</h2>
+          <h2 className="text-3xl font-bold text-center mb-12">What You Will Discover</h2>
           
           <div className="grid md:grid-cols-3 gap-8">
             <div className="bg-card border border-border rounded-xl p-6 hover:border-accent hover:shadow-lg transition-all">
@@ -89,7 +89,7 @@ const Landing = () => {
               </div>
               <h3 className="text-xl font-semibold mb-3">Material Controls Gap Analysis</h3>
               <p className="text-muted-foreground">
-                Protecht's dedicated Provision 29 control library and risk-control mapping ensure you identify and document every material control the Code requires.
+                See how well your material controls are defined, linked to your principal risks and evidenced. Protecht's Provision 29 control library and risk-control mapping can help you document the controls your board decides are material.
               </p>
             </div>
 
@@ -99,7 +99,7 @@ const Landing = () => {
               </div>
               <h3 className="text-xl font-semibold mb-3">Board Readiness Score</h3>
               <p className="text-muted-foreground">
-                Protecht's real-time board dashboards provide the evidence and assurance your board needs to sign the declaration with confidence.
+                Test whether your board can explain how it reached its conclusion on material controls. Protecht's board reporting can bring together the evidence and assurance behind the declaration.
               </p>
             </div>
 
@@ -107,9 +107,9 @@ const Landing = () => {
               <div className="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center mb-4">
                 <Calendar className="w-6 h-6 text-accent" />
               </div>
-              <h3 className="text-xl font-semibold mb-3">2026 Compliance Roadmap</h3>
+              <h3 className="text-xl font-semibold mb-3">Declaration Cycle Roadmap</h3>
               <p className="text-muted-foreground">
-                With Protecht's automated testing workflows across three lines of defence, you'll gather the year-long evidence required for ongoing effectiveness.
+                Prepare for this year's declaration and the next. Protecht's testing workflows across the three lines can capture the year-round monitoring evidence that supports the board's conclusion.
               </p>
             </div>
           </div>
@@ -121,13 +121,13 @@ const Landing = () => {
         <div className="container mx-auto max-w-4xl">
           <div className="flex flex-wrap justify-center gap-6 text-center">
             <div className="px-6 py-3 bg-card rounded-lg border border-border">
-              <span className="text-sm font-semibold">10-Minute Assessment</span>
+              <span className="text-sm font-semibold">About 10 minutes</span>
             </div>
             <div className="px-6 py-3 bg-card rounded-lg border border-border">
-              <span className="text-sm font-semibold">Based on 100+ FTSE Implementations</span>
+              <span className="text-sm font-semibold">Aligned to the 2024 Code and FRC guidance (November 2026)</span>
             </div>
             <div className="px-6 py-3 bg-card rounded-lg border border-border">
-              <span className="text-sm font-semibold">ACMA CGMA Certified Methodology</span>
+              <span className="text-sm font-semibold">Developed by Zia Rezvi ACMA CGMA</span>
             </div>
           </div>
         </div>
