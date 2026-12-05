@@ -1,31 +1,40 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useAssessment } from '@/context/AssessmentContext';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { Checkbox } from '@/components/ui/checkbox';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { ArrowRight } from 'lucide-react';
+
+const financialYearEndMonths = [
+  'January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December', 'Not sure',
+];
 
 const CompanyProfile = () => {
   const navigate = useNavigate();
   const { state, setCompanyProfile } = useAssessment();
-  
+
   const [formData, setFormData] = useState({
     companyName: state.companyProfile?.companyName || '',
     industry: state.companyProfile?.industry || '',
     companySize: state.companyProfile?.companySize || '',
+    financialYearEnd: state.companyProfile?.financialYearEnd || '',
     currentMaturity: state.companyProfile?.currentMaturity || '',
+    jobTitle: state.companyProfile?.jobTitle || '',
     email: state.companyProfile?.email || '',
     phone: state.companyProfile?.phone || '',
+    contactConsent: state.companyProfile?.contactConsent ?? false,
   });
 
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   const validate = () => {
     const newErrors: Record<string, string> = {};
-    
-    if (!formData.companyName || formData.companyName.length < 3) {
+
+    if (!formData.companyName || formData.companyName.trim().length < 3) {
       newErrors.companyName = 'Company name must be at least 3 characters';
     }
     if (!formData.industry) {
@@ -34,10 +43,13 @@ const CompanyProfile = () => {
     if (!formData.companySize) {
       newErrors.companySize = 'Please select company size';
     }
+    if (!formData.financialYearEnd) {
+      newErrors.financialYearEnd = 'Please select your financial year-end';
+    }
     if (!formData.currentMaturity) {
       newErrors.currentMaturity = 'Please select current maturity level';
     }
-    if (!formData.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+    if (!formData.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
       newErrors.email = 'Please enter a valid email address';
     }
 
@@ -48,16 +60,23 @@ const CompanyProfile = () => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (validate()) {
-      setCompanyProfile(formData);
+      setCompanyProfile({
+        ...formData,
+        companyName: formData.companyName.trim(),
+        jobTitle: formData.jobTitle.trim(),
+        email: formData.email.trim(),
+        phone: formData.phone.trim(),
+      });
       navigate('/assessment/section/1');
     }
   };
 
-  const isValid = formData.companyName.length >= 3 && 
-                  formData.industry && 
-                  formData.companySize && 
-                  formData.currentMaturity && 
-                  /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email);
+  const isValid = formData.companyName.trim().length >= 3 &&
+                  Boolean(formData.industry) &&
+                  Boolean(formData.companySize) &&
+                  Boolean(formData.financialYearEnd) &&
+                  Boolean(formData.currentMaturity) &&
+                  /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim());
 
   return (
     <div className="min-h-screen bg-background py-12 px-6">
@@ -75,6 +94,7 @@ const CompanyProfile = () => {
                 <Input
                   id="companyName"
                   placeholder="Your Organisation"
+                  maxLength={200}
                   value={formData.companyName}
                   onChange={(e) => setFormData({ ...formData, companyName: e.target.value })}
                   className={errors.companyName ? 'border-error' : ''}
@@ -87,7 +107,7 @@ const CompanyProfile = () => {
               <div className="space-y-2">
                 <Label htmlFor="industry">Industry Sector *</Label>
                 <Select value={formData.industry} onValueChange={(value) => setFormData({ ...formData, industry: value })}>
-                  <SelectTrigger className={errors.industry ? 'border-error' : ''}>
+                  <SelectTrigger id="industry" className={errors.industry ? 'border-error' : ''}>
                     <SelectValue placeholder="Select industry" />
                   </SelectTrigger>
                   <SelectContent>
@@ -109,7 +129,7 @@ const CompanyProfile = () => {
               <div className="space-y-2">
                 <Label htmlFor="companySize">Company Size *</Label>
                 <Select value={formData.companySize} onValueChange={(value) => setFormData({ ...formData, companySize: value })}>
-                  <SelectTrigger className={errors.companySize ? 'border-error' : ''}>
+                  <SelectTrigger id="companySize" className={errors.companySize ? 'border-error' : ''}>
                     <SelectValue placeholder="Select size" />
                   </SelectTrigger>
                   <SelectContent>
@@ -127,9 +147,26 @@ const CompanyProfile = () => {
               </div>
 
               <div className="space-y-2">
+                <Label htmlFor="financialYearEnd">Financial Year-End *</Label>
+                <Select value={formData.financialYearEnd} onValueChange={(value) => setFormData({ ...formData, financialYearEnd: value })}>
+                  <SelectTrigger id="financialYearEnd" className={errors.financialYearEnd ? 'border-error' : ''}>
+                    <SelectValue placeholder="Select month" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {financialYearEndMonths.map(month => (
+                      <SelectItem key={month} value={month}>{month}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+                {errors.financialYearEnd && (
+                  <p className="text-sm text-error">{errors.financialYearEnd}</p>
+                )}
+              </div>
+
+              <div className="space-y-2">
                 <Label htmlFor="currentMaturity">Current GRC Maturity *</Label>
                 <Select value={formData.currentMaturity} onValueChange={(value) => setFormData({ ...formData, currentMaturity: value })}>
-                  <SelectTrigger className={errors.currentMaturity ? 'border-error' : ''}>
+                  <SelectTrigger id="currentMaturity" className={errors.currentMaturity ? 'border-error' : ''}>
                     <SelectValue placeholder="Select maturity" />
                   </SelectTrigger>
                   <SelectContent>
@@ -145,11 +182,23 @@ const CompanyProfile = () => {
               </div>
 
               <div className="space-y-2">
+                <Label htmlFor="jobTitle">Job Title (Optional)</Label>
+                <Input
+                  id="jobTitle"
+                  placeholder="e.g. Head of Risk"
+                  maxLength={150}
+                  value={formData.jobTitle}
+                  onChange={(e) => setFormData({ ...formData, jobTitle: e.target.value })}
+                />
+              </div>
+
+              <div className="space-y-2">
                 <Label htmlFor="email">Email Address *</Label>
                 <Input
                   id="email"
                   type="email"
                   placeholder="your.email@company.com"
+                  maxLength={254}
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   className={errors.email ? 'border-error' : ''}
@@ -165,15 +214,33 @@ const CompanyProfile = () => {
                   id="phone"
                   type="tel"
                   placeholder="+44 20 1234 5678"
+                  maxLength={50}
                   value={formData.phone}
                   onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                 />
               </div>
             </div>
 
+            <p className="text-base text-muted-foreground">
+              We use these details to show your results and to send them to the assessment team. See our{' '}
+              <Link to="/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4">Privacy Policy</Link>.
+            </p>
+
+            <div className="flex items-start gap-3">
+              <Checkbox
+                id="contactConsent"
+                checked={formData.contactConsent}
+                onCheckedChange={(checked) => setFormData({ ...formData, contactConsent: checked === true })}
+                className="mt-1"
+              />
+              <Label htmlFor="contactConsent" className="text-base font-normal leading-relaxed cursor-pointer">
+                I am happy for Zia Rezvi (Accelerated Growth Consulting) and Protecht Group to contact me about my results.
+              </Label>
+            </div>
+
             <div className="flex justify-end pt-4">
-              <Button 
-                type="submit" 
+              <Button
+                type="submit"
                 size="lg"
                 disabled={!isValid}
                 className="px-8"

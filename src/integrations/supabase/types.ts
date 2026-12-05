@@ -14,7 +14,85 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      leads: {
+        Row: {
+          assessment_id: string
+          audit_committee_score: number
+          board_oversight_score: number
+          company_name: string
+          company_size: string
+          completed_at: string
+          contact_consent: boolean
+          created_at: string
+          current_grc_maturity: string
+          email: string
+          financial_year_end: string
+          id: string
+          industry: string
+          job_title: string | null
+          lead_source: string
+          material_controls_score: number
+          maturity_level: string
+          monitoring_testing_score: number
+          partner_vendor: string
+          percentage: number
+          phone: string | null
+          risk_governance_score: number
+          total_score: number
+        }
+        ComputedFields: never
+        Insert: {
+          assessment_id: string
+          audit_committee_score: number
+          board_oversight_score: number
+          company_name: string
+          company_size: string
+          completed_at: string
+          contact_consent?: boolean
+          created_at?: string
+          current_grc_maturity: string
+          email: string
+          financial_year_end: string
+          id?: string
+          industry: string
+          job_title?: string | null
+          lead_source: string
+          material_controls_score: number
+          maturity_level: string
+          monitoring_testing_score: number
+          partner_vendor: string
+          percentage: number
+          phone?: string | null
+          risk_governance_score: number
+          total_score: number
+        }
+        Update: {
+          assessment_id?: string
+          audit_committee_score?: number
+          board_oversight_score?: number
+          company_name?: string
+          company_size?: string
+          completed_at?: string
+          contact_consent?: boolean
+          created_at?: string
+          current_grc_maturity?: string
+          email?: string
+          financial_year_end?: string
+          id?: string
+          industry?: string
+          job_title?: string | null
+          lead_source?: string
+          material_controls_score?: number
+          maturity_level?: string
+          monitoring_testing_score?: number
+          partner_vendor?: string
+          percentage?: number
+          phone?: string | null
+          risk_governance_score?: number
+          total_score?: number
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

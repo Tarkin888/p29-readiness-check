@@ -1,17 +1,21 @@
+import { useEffect, useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import { useAssessment } from '@/context/AssessmentContext';
 import { sections } from '@/data/questions';
 import { Button } from '@/components/ui/button';
 import { CircularProgress } from '@/components/CircularProgress';
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { getMaturityLevel, getPriorityGaps, getGapRecommendation } from '@/utils/scoring';
-import { getReportingTimeline, formatDeclarationDate } from '@/utils/reportingTimeline';
+import { getReportingTimeline } from '@/utils/reportingTimeline';
+import { buildLeadPayload, LEAD_SUBMISSION_KEY, shouldSubmitLead } from '@/utils/leadSubmission';
+import { getReportingTimelineMessages, NO_PRIORITY_GAPS_MESSAGE, RESULTS_DISCLAIMER_AND_SOURCES } from '@/utils/resultsContent';
+import { supabase } from '@/integrations/supabase/client';
 import { Download, Calendar, ExternalLink, Mail } from 'lucide-react';
 
 const Results = () => {
   const { state, getTotalScore, getSectionScore } = useAssessment();
-
-  if (!state.companyProfile) return <Navigate to="/assessment/profile" replace />;
+  const [submissionFailed, setSubmissionFailed] = useState(false);
+  const [isPreparingPdf, setIsPreparingPdf] = useState(false);
+  const [pdfFailed, setPdfFailed] = useState(false);
 
   const percentage = getTotalScore();
   const maturity = getMaturityLevel(percentage);
@@ -21,7 +25,55 @@ const Results = () => {
     percentage: Math.round((getSectionScore(section.id) / 20) * 100),
   }));
   const priorityGaps = getPriorityGaps(sectionScores);
-  const timeline = getReportingTimeline(state.companyProfile.financialYearEnd);
+  const timeline = getReportingTimeline(state.companyProfile?.financialYearEnd);
+  const timelineMessages = getReportingTimelineMessages(timeline);
+
+  useEffect(() => {
+    if (!state.companyProfile || !shouldSubmitLead(
+      state.answers,
+      state.assessmentId,
+      localStorage.getItem(LEAD_SUBMISSION_KEY),
+    )) return;
+
+    localStorage.setItem(LEAD_SUBMISSION_KEY, state.assessmentId);
+
+    const submitLead = async () => {
+      try {
+        const payload = buildLeadPayload(state, percentage, maturity.name, sectionScores);
+        const { error } = await supabase.functions.invoke('submit-lead', { body: payload });
+        if (error) throw error;
+      } catch (error) {
+        console.error('Automatic lead submission failed:', error instanceof Error ? error.message : 'Unknown error');
+        setSubmissionFailed(true);
+      }
+    };
+
+    void submitLead();
+  }, [state, percentage, maturity.name, sectionScores]);
+
+  const handleDownloadPdf = async () => {
+    if (!state.companyProfile) return;
+    setPdfFailed(false);
+    setIsPreparingPdf(true);
+    try {
+      const { downloadResultsPdf } = await import('@/utils/resultsPdf');
+      downloadResultsPdf({
+        companyName: state.companyProfile.companyName,
+        percentage,
+        maturity,
+        sectionScores,
+        priorityGaps,
+        timeline,
+      });
+    } catch (error) {
+      console.error('PDF generation failed:', error instanceof Error ? error.message : 'Unknown error');
+      setPdfFailed(true);
+    } finally {
+      setIsPreparingPdf(false);
+    }
+  };
+
+  if (!state.companyProfile) return <Navigate to="/assessment/profile" replace />;
 
   return (
     <div className="min-h-screen bg-background py-12 px-6">
@@ -49,6 +101,12 @@ const Results = () => {
           </div>
         </section>
 
+        {submissionFailed && (
+          <p role="alert" className="mb-10 rounded-lg border border-maturity-developing bg-maturity-developing-tint p-4 text-base text-foreground">
+            Your results are available below, but we could not complete the automatic submission to the assessment team. You can still download your PDF.
+          </p>
+        )}
+
         <section className="mb-16" aria-labelledby="breakdown-heading">
           <h2 id="breakdown-heading" className="text-2xl font-bold mb-6">Section Breakdown</h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -74,7 +132,7 @@ const Results = () => {
         <section className="mb-16" aria-labelledby="priorities-heading">
           <h2 id="priorities-heading" className="text-2xl font-bold mb-4">Your Priority Areas</h2>
           {priorityGaps.length === 0 ? (
-            <p className="text-base text-muted-foreground">No priority gaps identified. Focus on keeping your evidence current and sustaining the framework through each declaration cycle.</p>
+            <p className="text-base text-muted-foreground">{NO_PRIORITY_GAPS_MESSAGE}</p>
           ) : (
             <>
               <p className="text-base text-muted-foreground mb-8">These areas have the most room for improvement. Each card explains why the area matters for Provision 29 and how Protecht can support it.</p>
@@ -115,36 +173,23 @@ const Results = () => {
             <Calendar className="w-10 h-10 text-primary flex-shrink-0" aria-hidden="true" />
             <div className="flex-1 space-y-4">
               <h2 id="timeline-heading" className="text-2xl font-bold">Your Provision 29 reporting timeline</h2>
-              {timeline ? (
-                <>
-                  <p>Provision 29 applies to financial years beginning on or after 1 January 2026.</p>
-                  <p>Your first declaration: as at {formatDeclarationDate(timeline.firstDeclaration)}, reported in the annual report for that year.</p>
-                  {timeline.firstDeclarationPassed && (
-                    <p>Your first declaration date has passed. Your next declaration will be as at {formatDeclarationDate(timeline.currentDeclaration)}.</p>
-                  )}
-                  <p className="text-base text-muted-foreground">Based on a year-end at the end of the selected month. Companies with 52- or 53-week years should check their own financial calendar.</p>
-                </>
-              ) : (
-                <p>Provision 29 applies to financial years beginning on or after 1 January 2026. Companies with a 31 December year-end make their first declaration as at 31 December 2026, in annual reports published from early 2027. Other year-ends follow during 2027.</p>
-              )}
+              {timelineMessages.map((message, index) => (
+                <p key={message} className={index === timelineMessages.length - 1 && timeline ? 'text-base text-muted-foreground' : ''}>{message}</p>
+              ))}
             </div>
           </div>
         </section>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <TooltipProvider>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <span tabIndex={0} className="rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2" aria-label="Download your results (PDF). Available shortly">
-                  <Button size="lg" disabled className="w-full h-auto min-h-12 py-4 whitespace-normal text-base">
-                    <Download className="mr-2 w-5 h-5 flex-shrink-0" />
-                    Download your results (PDF)
-                  </Button>
-                </span>
-              </TooltipTrigger>
-              <TooltipContent>Available shortly</TooltipContent>
-            </Tooltip>
-          </TooltipProvider>
+          <Button
+            size="lg"
+            onClick={handleDownloadPdf}
+            disabled={isPreparingPdf}
+            className="w-full h-auto min-h-12 py-4 whitespace-normal text-base"
+          >
+            <Download className="mr-2 w-5 h-5 flex-shrink-0" />
+            {isPreparingPdf ? 'Preparing your PDF...' : 'Download your results (PDF)'}
+          </Button>
           <Button size="lg" asChild className="h-auto min-h-12 py-4 whitespace-normal text-base bg-accent hover:bg-accent/90">
             <a href="https://www.protechtgroup.com/en-gb/" target="_blank" rel="noopener noreferrer">
               <Calendar className="mr-2 w-5 h-5 flex-shrink-0" />Book a Protecht demo
@@ -161,7 +206,10 @@ const Results = () => {
             </a>
           </Button>
         </div>
-        <p className="mt-10 text-base text-muted-foreground">This self-assessment is for guidance only. It is not legal advice and does not confirm compliance with the UK Corporate Governance Code. Sources: UK Corporate Governance Code 2024; FRC Provision 29 Mythbusters (January, June and September 2026); FRC Annual Review of Corporate Governance Reporting (November 2026).</p>
+        {pdfFailed && (
+          <p role="alert" className="mt-4 text-base text-error">We could not create your PDF. Please try again.</p>
+        )}
+        <p className="mt-10 text-base text-muted-foreground">{RESULTS_DISCLAIMER_AND_SOURCES}</p>
       </div>
     </div>
   );

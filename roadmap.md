@@ -12,3 +12,10 @@
 - [x] Preserve restored Privacy, About and Demo links and update Demo declaration-cycle wording.
 
 - [x] Verify merged content, all footer destinations, the 65% demo score and the unchanged 75% full assessment result; no runtime errors and build OK.
+
+# Working lead capture and results download
+- [x] Add private lead storage and a validated one-record-per-assessment submission function.
+- [x] Send the assessment-team email and consent-only partner webhook without blocking results.
+- [x] Add year-end, job title and consent fields to the saved company profile.
+- [x] Submit once on completed results and replace the report modal with a browser-generated PDF.
+- [x] Replace the privacy policy and verify storage, notification, download and unchanged scoring.

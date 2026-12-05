@@ -9,6 +9,8 @@ export interface CompanyProfile {
   email: string;
   phone?: string;
   financialYearEnd?: string;
+  jobTitle?: string;
+  contactConsent?: boolean;
 }
 
 export interface AssessmentAnswers {
@@ -16,6 +18,7 @@ export interface AssessmentAnswers {
 }
 
 export interface AssessmentState {
+  assessmentId: string;
   companyProfile: CompanyProfile | null;
   answers: AssessmentAnswers;
   currentSection: number;
@@ -39,13 +42,15 @@ const AssessmentContext = createContext<AssessmentContextType | undefined>(undef
 
 const STORAGE_KEY = 'p29_assessment_state';
 const PROFILE_KEY = 'p29_company_profile';
+const LEAD_SUBMISSION_KEY = 'p29_lead_submitted_assessment_id';
 
-const initialState: AssessmentState = {
+const createInitialState = (): AssessmentState => ({
+  assessmentId: crypto.randomUUID(),
   companyProfile: null,
   answers: {},
   currentSection: 1,
   completedSections: [],
-};
+});
 
 export const AssessmentProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [state, setState] = useState<AssessmentState>(() => {
@@ -53,7 +58,7 @@ export const AssessmentProvider: React.FC<{ children: ReactNode }> = ({ children
     if (saved) {
       try {
         const parsed = JSON.parse(saved);
-        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return initialState;
+        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return createInitialState();
         const answers = sanitiseSavedAnswers(parsed.answers);
         const completedSections = sections
           .filter(section => Array.isArray(parsed.completedSections)
@@ -61,6 +66,9 @@ export const AssessmentProvider: React.FC<{ children: ReactNode }> = ({ children
             && section.questions.every(question => answers[question.id] !== undefined))
           .map(section => section.id);
         return {
+          assessmentId: typeof parsed.assessmentId === 'string' && parsed.assessmentId.length > 0
+            ? parsed.assessmentId
+            : crypto.randomUUID(),
           companyProfile: parsed.companyProfile ?? null,
           answers,
           currentSection: sections.some(section => section.id === parsed.currentSection)
@@ -68,10 +76,10 @@ export const AssessmentProvider: React.FC<{ children: ReactNode }> = ({ children
           completedSections,
         };
       } catch {
-        return initialState;
+        return createInitialState();
       }
     }
-    return initialState;
+    return createInitialState();
   });
 
   useEffect(() => {
@@ -108,7 +116,7 @@ export const AssessmentProvider: React.FC<{ children: ReactNode }> = ({ children
   const isSectionComplete = (section: number): boolean => {
     const startQ = (section - 1) * 5 + 1;
     const endQ = section * 5;
-    
+
     for (let i = startQ; i <= endQ; i++) {
       if (state.answers[`q${i}`] === undefined) {
         return false;
@@ -121,7 +129,7 @@ export const AssessmentProvider: React.FC<{ children: ReactNode }> = ({ children
     const startQ = (section - 1) * 5 + 1;
     const endQ = section * 5;
     let score = 0;
-    
+
     for (let i = startQ; i <= endQ; i++) {
       score += state.answers[`q${i}`] || 0;
     }
@@ -142,9 +150,11 @@ export const AssessmentProvider: React.FC<{ children: ReactNode }> = ({ children
   };
 
   const clearAssessment = () => {
-    setState(initialState);
+    setState(createInitialState());
     localStorage.removeItem(STORAGE_KEY);
     localStorage.removeItem(PROFILE_KEY);
+    localStorage.removeItem(LEAD_SUBMISSION_KEY);
+    localStorage.removeItem('p29_lead_captured');
   };
 
   return (
