@@ -171,7 +171,7 @@ const AboutAssessment = () => {
             <Button 
               size="lg"
               onClick={() => navigate('/assessment/profile')}
-              className="w-full sm:w-auto bg-accent hover:bg-accent/90"
+              className="w-full sm:w-auto"
             >
               Start Assessment
             </Button>

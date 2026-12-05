@@ -6,6 +6,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { AssessmentProvider } from "./context/AssessmentContext";
 import { ScrollToTop } from "./components/ScrollToTop";
 import { RouteTitle } from "./components/RouteTitle";
+import { CoBrandHeader } from "./components/CoBrandHeader";
 import Landing from "./pages/Landing";
 import CompanyProfile from "./pages/CompanyProfile";
 import AssessmentSection from "./pages/AssessmentSection";
@@ -26,6 +27,7 @@ const App = () => (
         <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
           <ScrollToTop />
           <RouteTitle />
+          <CoBrandHeader />
           <Routes>
             <Route path="/" element={<Landing />} />
             <Route path="/assessment/profile" element={<CompanyProfile />} />

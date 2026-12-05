@@ -25,7 +25,7 @@ const Landing = () => {
       <section className="gradient-hero py-20 px-6">
         <div className="container mx-auto max-w-6xl">
           <div className="max-w-3xl mx-auto text-center">
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 border border-primary/15 text-primary rounded-full text-sm font-semibold mb-6">
+            <div className="inline-flex items-center gap-2 px-4 py-2 bg-card border border-protecht-gold text-foreground rounded-full text-sm font-semibold mb-6">
               Provision 29 now in force - first declarations in 2027
             </div>
             
@@ -43,7 +43,7 @@ const Landing = () => {
                   <Button 
                     size="lg" 
                     onClick={() => navigate(getResumeDestination(state))}
-                    className="w-full sm:w-auto h-auto text-base sm:text-lg px-6 sm:px-8 py-4 sm:py-6 bg-accent hover:bg-accent/90 shadow-lg hover:shadow-xl transition-all"
+                    className="w-full sm:w-auto h-auto text-base sm:text-lg px-6 sm:px-8 py-4 sm:py-6 shadow-lg hover:shadow-xl transition-all"
                   >
                     <span>Resume Assessment ({completionPercentage}% Complete)</span>
                     <ArrowRight className="w-5 h-5 shrink-0" aria-hidden="true" />
@@ -96,7 +96,7 @@ const Landing = () => {
               <Button 
                 size="lg" 
                 onClick={() => navigate('/assessment/profile')}
-                className="w-full sm:w-auto h-auto text-base sm:text-lg px-6 sm:px-8 py-4 sm:py-6 bg-accent hover:bg-accent/90 shadow-lg hover:shadow-xl transition-all"
+                className="w-full sm:w-auto h-auto text-base sm:text-lg px-6 sm:px-8 py-4 sm:py-6 shadow-lg hover:shadow-xl transition-all"
               >
                 <span>Start Free Assessment</span>
                 <ArrowRight className="w-5 h-5 shrink-0" aria-hidden="true" />
@@ -173,9 +173,9 @@ const Landing = () => {
               <span>Assessment developed by Zia Rezvi ACMA CGMA, Accelerated Growth Consulting Ltd</span>
               <span className="hidden xl:inline" aria-hidden="true">|</span>
               <span className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
-                <a href="mailto:zrezvi@gmail.com" className="hover:text-primary transition-colors">zrezvi@gmail.com</a>
+                <a href="mailto:zrezvi@gmail.com" className="text-link">zrezvi@gmail.com</a>
                 <span aria-hidden="true">|</span>
-                <a href="https://www.linkedin.com/in/ziarezv/" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">LinkedIn</a>
+                <a href="https://www.linkedin.com/in/ziarezv/" target="_blank" rel="noopener noreferrer" className="text-link">LinkedIn</a>
               </span>
             </p>
             <p className="text-sm text-muted-foreground mb-4">
@@ -183,11 +183,11 @@ const Landing = () => {
             </p>
             <p className="text-sm text-muted-foreground mb-4">© 2026 Accelerated Growth Consulting Ltd</p>
             <div className="flex flex-col sm:flex-row sm:flex-wrap items-center justify-center gap-3 sm:gap-6 text-sm text-muted-foreground">
-              <Link to="/privacy-policy" className="hover:text-primary transition-colors">Privacy Policy</Link>
+              <Link to="/privacy-policy" className="text-link">Privacy Policy</Link>
               <span className="hidden sm:inline" aria-hidden="true">|</span>
-              <Link to="/about-assessment" className="hover:text-primary transition-colors">About This Assessment</Link>
+              <Link to="/about-assessment" className="text-link">About This Assessment</Link>
               <span className="hidden sm:inline" aria-hidden="true">|</span>
-              <Link to="/demo-results" className="hover:text-primary transition-colors">View Demo Results</Link>
+              <Link to="/demo-results" className="text-link">View Demo Results</Link>
             </div>
           </div>
         </div>

@@ -8,39 +8,39 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    /* Protecht Brand Colors - Actual GRC Platform UI Colors */
-    --protecht-navy: 235 57% 19%;         /* #151A4D - Dark Navy Blue */
-    --protecht-blue: 217 100% 50%;        /* #0063FF - Bright Blue */
-    --protecht-lavender: 227 52% 89%;     /* #D4DAF0 - Light Blue/Lavender */
-    
-    /* Base Theme - Using Protecht Colors */
-    --background: 0 0% 98%;                /* Warm off-white */
-    --foreground: 235 57% 19%;             /* Protecht Navy for text */
+    /* Protecht co-brand palette */
+    --protecht-accent: 2.317597 92.094862% 49.607843%;       /* #F3130A */
+    --protecht-gold: 40.813953 100% 33.725490%;              /* #AC7500 */
+    --protecht-gold-text: 40.869565 100% 27.058824%;         /* #8A5E00 */
+
+    --background: 0 0% 98.039216%;                           /* #FAFAFA */
+    --foreground: 214 25% 23.529412%;                        /* #2D3A4B */
 
     --card: 0 0% 100%;
-    --card-foreground: 235 57% 19%;
+    --card-foreground: 214 25% 23.529412%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 235 57% 19%;
+    --popover-foreground: 214 25% 23.529412%;
 
-    --primary: 235 57% 19%;                /* Protecht Navy */
+    --primary: 2.234043 92.156863% 40%;                      /* #C40F08 */
+    --primary-hover: 2.130178 92.349727% 35.882353%;         /* #B00D07 */
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 227 52% 89%;              /* Protecht Lavender */
-    --secondary-foreground: 235 57% 19%;
+    --secondary: 40 33% 95%;
+    --secondary-foreground: 214 25% 23.529412%;
 
-    --muted: 227 52% 95%;
-    --muted-foreground: 235 40% 40%;
+    --muted: 214 20% 95%;
+    --muted-foreground: 214 18% 36%;
 
-    --accent: 217 100% 50%;                /* Protecht Bright Blue */
+    --accent: 2.317597 92.094862% 49.607843%;                /* #F3130A: graphics only */
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 227 52% 85%;
-    --input: 227 52% 85%;
-    --ring: 217 100% 50%;
+    --border: 214 16% 84%;
+    --input: 214 16% 84%;
+    --ring: 2.317597 92.094862% 49.607843%;
 
     --radius: 0.75rem;
 
@@ -64,13 +64,13 @@ All colors MUST be HSL.
     --error: 0 72% 51%;
     --info: 217 91% 60%;
     --demo-banner: 45 93% 47%;
-    --demo-banner-foreground: 235 57% 19%;
+    --demo-banner-foreground: 214 25% 23.529412%;
 
     /* Protecht-specific Design Tokens */
-    --gradient-hero: linear-gradient(135deg, hsl(227 52% 89% / 0.4), hsl(217 100% 50% / 0.05));
-    --shadow-card: 0 1px 3px hsl(235 57% 19% / 0.08), 0 1px 2px hsl(235 57% 19% / 0.06);
-    --shadow-card-hover: 0 10px 15px hsl(235 57% 19% / 0.1), 0 4px 6px hsl(235 57% 19% / 0.05);
-    --shadow-button: 0 4px 6px hsl(217 100% 50% / 0.3);
+    --gradient-hero: linear-gradient(135deg, hsl(40 33% 95% / 0.8), hsl(2.317597 92.094862% 49.607843% / 0.04));
+    --shadow-card: 0 1px 3px hsl(214 25% 23.529412% / 0.08), 0 1px 2px hsl(214 25% 23.529412% / 0.06);
+    --shadow-card-hover: 0 10px 15px hsl(214 25% 23.529412% / 0.1), 0 4px 6px hsl(214 25% 23.529412% / 0.05);
+    --shadow-button: 0 4px 6px hsl(2.234043 92.156863% 40% / 0.24);
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
 }
@@ -145,6 +145,12 @@ All colors MUST be HSL.
   h4 {
     font-size: 1.25rem;
     font-weight: 600;
+  }
+}
+
+@layer components {
+  .text-link {
+    @apply inline-flex items-center rounded-md bg-primary px-2 py-1 font-medium text-primary-foreground underline underline-offset-4 transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2;
   }
 }
 

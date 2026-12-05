@@ -60,7 +60,7 @@ const AssessmentSection = () => {
         <div className="mb-8">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <p className="text-sm font-semibold text-primary mb-2">Section {sectionNumber} of 5</p>
+              <p className="border-l-4 border-l-accent pl-3 text-sm font-semibold text-foreground mb-2">Section {sectionNumber} of 5</p>
               <h1 className="text-2xl sm:text-3xl font-bold">{section.name}</h1>
             </div>
             <Button 
@@ -77,7 +77,7 @@ const AssessmentSection = () => {
           </p>
         </div>
 
-        <aside aria-labelledby="why-this-matters" className="mb-8 rounded-lg bg-secondary p-6 text-secondary-foreground">
+        <aside aria-labelledby="why-this-matters" className="mb-8 rounded-lg border-l-4 border-l-protecht-gold bg-secondary p-6 text-secondary-foreground">
           <h2 id="why-this-matters" className="mb-3 text-xl font-semibold">Why this matters</h2>
           <p className="text-base leading-relaxed">{section.whyThisMatters}</p>
           <p className="mt-3 text-sm leading-relaxed">Source: {section.source}</p>

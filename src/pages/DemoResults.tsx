@@ -43,7 +43,7 @@ const DemoResults = () => {
             <Button
               size="lg"
               asChild
-              className="w-full sm:w-auto h-auto min-h-12 py-4 px-6 sm:px-8 text-base bg-accent hover:bg-accent/90"
+              className="w-full sm:w-auto h-auto min-h-12 py-4 px-6 sm:px-8 text-base"
             >
               <Link to="/">
                 <span>Start your own assessment</span>

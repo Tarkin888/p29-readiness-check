@@ -21,6 +21,7 @@ export default {
         foreground: "hsl(var(--foreground))",
         primary: {
           DEFAULT: "hsl(var(--primary))",
+          hover: "hsl(var(--primary-hover))",
           foreground: "hsl(var(--primary-foreground))",
         },
         secondary: {
@@ -48,9 +49,9 @@ export default {
           foreground: "hsl(var(--card-foreground))",
         },
         protecht: {
-          navy: "hsl(var(--protecht-navy))",
-          blue: "hsl(var(--protecht-blue))",
-          lavender: "hsl(var(--protecht-lavender))",
+          accent: "hsl(var(--protecht-accent))",
+          gold: "hsl(var(--protecht-gold))",
+          goldText: "hsl(var(--protecht-gold-text))",
         },
         maturity: {
           initial: "hsl(var(--maturity-initial))",

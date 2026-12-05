@@ -34,7 +34,7 @@ const PrivacyPolicy = () => {
           <section className="space-y-4">
             <h2 className="text-2xl font-semibold">1. Who we are</h2>
             <p className="text-muted-foreground">
-              This assessment is provided by Accelerated Growth Consulting Ltd (Company No. 13287032), which is the data controller for the information you enter. Contact: <a href="mailto:zrezvi@gmail.com" className="text-primary underline underline-offset-4">zrezvi@gmail.com</a>.
+              This assessment is provided by Accelerated Growth Consulting Ltd (Company No. 13287032), which is the data controller for the information you enter. Contact: <a href="mailto:zrezvi@gmail.com" className="text-link">zrezvi@gmail.com</a>.
             </p>
           </section>
 
@@ -87,7 +87,7 @@ const PrivacyPolicy = () => {
           <section className="space-y-4">
             <h2 className="text-2xl font-semibold">8. Your rights</h2>
             <p className="text-muted-foreground">
-              Under the UK GDPR you have the right to access, correct or delete your personal data, to object to or restrict its use, to data portability, and to withdraw consent at any time. To exercise these rights, email <a href="mailto:zrezvi@gmail.com" className="text-primary underline underline-offset-4">zrezvi@gmail.com</a>. You also have the right to complain to the Information Commissioner's Office (<a href="https://ico.org.uk" target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4">ico.org.uk</a>).
+              Under the UK GDPR you have the right to access, correct or delete your personal data, to object to or restrict its use, to data portability, and to withdraw consent at any time. To exercise these rights, email <a href="mailto:zrezvi@gmail.com" className="text-link">zrezvi@gmail.com</a>. You also have the right to complain to the Information Commissioner's Office (<a href="https://ico.org.uk" target="_blank" rel="noopener noreferrer" className="text-link">ico.org.uk</a>).
             </p>
           </section>
         </div>

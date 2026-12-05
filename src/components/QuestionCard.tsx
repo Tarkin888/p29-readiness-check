@@ -32,7 +32,7 @@ export const QuestionCard = ({ question, questionNumber }: QuestionCardProps) =>
               value={option.value}
               checked={selectedValue === option.value}
               onChange={() => handleSelect(option.value)}
-              className="mt-1 w-5 h-5 text-primary focus:ring-2 focus:ring-primary focus:ring-offset-2 cursor-pointer"
+              className="mt-1 w-5 h-5 text-accent focus:ring-2 focus:ring-accent focus:ring-offset-2 cursor-pointer"
             />
             <span className="text-base text-foreground flex-1">{option.label}</span>
           </label>

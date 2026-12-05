@@ -47,7 +47,7 @@ export const ProgressBar = () => {
         {/* Progress Bar */}
         <div className="w-full h-2 bg-muted rounded-full overflow-hidden">
           <div 
-            className="h-full bg-primary transition-all duration-500 ease-out"
+            className="h-full bg-accent transition-all duration-500 ease-out"
             style={{ width: `${percentage}%` }}
           />
         </div>
@@ -56,7 +56,7 @@ export const ProgressBar = () => {
         <div className="flex items-center gap-2 mt-4 flex-wrap">
           <button
             onClick={handleProfileClick}
-            className="text-xs font-medium text-muted-foreground hover:text-primary hover:underline transition-colors cursor-pointer mr-2"
+            className="rounded-md bg-primary px-2 py-1 text-xs font-medium text-primary-foreground hover:bg-primary-hover hover:underline transition-colors cursor-pointer mr-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           >
             Profile
           </button>
@@ -75,11 +75,11 @@ export const ProgressBar = () => {
                 <button
                   onClick={() => handleSectionClick(section.id)}
                   disabled={!isAccessible}
-                  className={`text-xs font-medium transition-colors ${
-                    isCurrent ? 'text-primary font-semibold' : 
-                    isComplete ? 'text-maturity-managed-accessible hover:text-primary hover:underline cursor-pointer' : 
-                    isAccessible ? 'text-muted-foreground hover:text-primary hover:underline cursor-pointer' :
-                    'text-muted-foreground/80 cursor-not-allowed'
+                  className={`rounded-md px-2 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
+                    isCurrent ? 'bg-primary text-primary-foreground font-semibold hover:bg-primary-hover hover:underline cursor-pointer' :
+                    isComplete ? 'bg-primary text-primary-foreground hover:bg-primary-hover hover:underline cursor-pointer' :
+                    isAccessible ? 'bg-primary text-primary-foreground hover:bg-primary-hover hover:underline cursor-pointer' :
+                    'bg-muted text-muted-foreground cursor-not-allowed'
                   }`}
                 >
                   Section {section.id}

@@ -109,7 +109,7 @@ const Results = () => {
                 <Download className="w-5 h-5 shrink-0" aria-hidden="true" />
                 <span>{isPreparingPdf ? 'Preparing your PDF...' : 'Download your results (PDF)'}</span>
               </Button>
-              <Button size="lg" asChild className="w-full h-auto min-h-12 py-4 px-4 sm:px-6 text-base bg-accent hover:bg-accent/90">
+              <Button size="lg" asChild className="w-full h-auto min-h-12 py-4 px-4 sm:px-6 text-base">
                 <a href="https://www.protechtgroup.com/en-gb/" target="_blank" rel="noopener noreferrer">
                   <Calendar className="w-5 h-5 shrink-0" aria-hidden="true" />
                   <span>Book a Protecht demo</span>

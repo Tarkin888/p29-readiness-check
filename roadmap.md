@@ -25,3 +25,8 @@
 - [x] Rebuild /demo-results from the shared results dashboard with fixed 65% sample data and no lead submission.
 - [x] Fix contrast, route titles, shield favicon, social titles, About Ltd wording, trust strip and mobile layout.
 - [x] Verify tests, build log and browser checks across desktop (1024px/1280px) and mobile (375px).
+
+# Protecht co-branding
+- [x] Apply the Protecht palette while preserving maturity colours, content, scoring, titles, favicon and PDF.
+- [x] Add the shared Protecht | Zia Rezvi header lockup to every route.
+- [x] Verify text contrast, control hover states, all routes and mobile layout.

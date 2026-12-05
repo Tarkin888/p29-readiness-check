@@ -255,7 +255,7 @@ const CompanyProfile = () => {
 
             <p className="text-base text-muted-foreground">
               We use these details to show your results and to send them to the assessment team. See our{' '}
-              <Link to="/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4">Privacy Policy</Link>.
+              <Link to="/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-link">Privacy Policy</Link>.
             </p>
 
             <div className="flex items-start gap-3">
