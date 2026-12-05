@@ -41,4 +41,4 @@
 - [x] Refine section panels, maturity pills, demo banner, contact tick box, highlighted options and matching white cards.
 - [x] Apply smaller corners only to wrapped button labels below 640px.
 - [x] Verify the applied styles, mobile wrapping and unchanged assessment behaviour.
-- [ ] Set Developing and Managed pill backgrounds after the user chooses darker pill text or lighter tints; their existing text colours fall below 4.5:1 on 14% tints.
+- [x] Keep Developing and Managed pill tints at 14 percent and darken only their text and matching borders to 4.5:1 or better.
