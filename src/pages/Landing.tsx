@@ -112,7 +112,7 @@ const Landing = () => {
           <h2 className="text-4xl font-medium text-center mb-12">What You Will Discover</h2>
           
           <div className="grid md:grid-cols-3 gap-8">
-            <div className="card-surface hover:border-accent">
+            <div className="card-surface">
               <div className="w-12 h-12 rounded-[10px] bg-pastel-teal flex items-center justify-center mb-4">
                 <Shield className="w-6 h-6 text-foreground" />
               </div>
@@ -122,7 +122,7 @@ const Landing = () => {
               </p>
             </div>
 
-            <div className="card-surface hover:border-accent">
+            <div className="card-surface">
               <div className="w-12 h-12 rounded-[10px] bg-pastel-peach flex items-center justify-center mb-4">
                 <BarChart3 className="w-6 h-6 text-foreground" />
               </div>
@@ -132,7 +132,7 @@ const Landing = () => {
               </p>
             </div>
 
-            <div className="card-surface hover:border-accent">
+            <div className="card-surface">
               <div className="w-12 h-12 rounded-[10px] bg-pastel-indigo flex items-center justify-center mb-4">
                 <Calendar className="w-6 h-6 text-foreground" />
               </div>

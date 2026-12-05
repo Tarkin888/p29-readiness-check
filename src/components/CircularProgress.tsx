@@ -68,7 +68,7 @@ export const CircularProgress = ({
         </div>
       </div>
       
-      <div className={`mt-4 max-w-full px-4 py-2 rounded-full text-center ${badgeClass}`}>
+      <div className={`mt-4 max-w-full px-4 py-2 rounded-full border border-current text-center ${textColorClass} ${badgeClass}`}>
         <span className={`text-base font-semibold ${textColorClass}`}>{description}</span>
       </div>
     </div>

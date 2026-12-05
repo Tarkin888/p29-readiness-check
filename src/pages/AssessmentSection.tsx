@@ -77,8 +77,8 @@ const AssessmentSection = () => {
           </p>
         </div>
 
-        <aside aria-labelledby="why-this-matters" className="mb-8 rounded-[10px] border-l-4 border-l-accent bg-secondary p-6 text-secondary-foreground">
-          <h2 id="why-this-matters" className="mb-3 text-4xl font-medium">Why this matters</h2>
+        <aside aria-labelledby="why-this-matters" className="mb-8 rounded-[10px] border-l-4 border-l-accent bg-pastel-indigo p-6 text-foreground">
+          <h2 id="why-this-matters" className="mb-3 text-xl font-medium">Why this matters</h2>
           <p className="text-base leading-relaxed">{section.whyThisMatters}</p>
           <p className="mt-3 text-[15px] leading-relaxed">Source: {section.source}</p>
         </aside>

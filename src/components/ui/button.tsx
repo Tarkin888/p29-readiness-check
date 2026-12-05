@@ -38,8 +38,37 @@ export interface ButtonProps
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant, size, asChild = false, ...props }, ref) => {
+    const elementRef = React.useRef<HTMLButtonElement | null>(null);
+    const [multiline, setMultiline] = React.useState(false);
+    React.useLayoutEffect(() => {
+      const element = elementRef.current;
+      if (!element) return;
+      const measure = () => {
+        const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+        const lines = new Set<number>();
+        while (walker.nextNode()) {
+          const node = walker.currentNode;
+          if (!node.textContent?.trim() || node.parentElement?.closest('svg')) continue;
+          const range = document.createRange();
+          range.selectNodeContents(node);
+          for (const rect of range.getClientRects()) {
+            if (rect.width > 0 && rect.height > 0) lines.add(Math.round(rect.top + rect.height / 2));
+          }
+        }
+        setMultiline(lines.size > 1);
+      };
+      measure();
+      const observer = new ResizeObserver(measure);
+      observer.observe(element);
+      return () => observer.disconnect();
+    }, [props.children]);
+    const setRef = React.useCallback((element: HTMLButtonElement | null) => {
+      elementRef.current = element;
+      if (typeof ref === 'function') ref(element);
+      else if (ref) ref.current = element;
+    }, [ref]);
     const Comp = asChild ? Slot : "button";
-    return <Comp className={cn(buttonVariants({ variant, size, className }))} ref={ref} {...props} />;
+    return <Comp className={cn('assessment-button', buttonVariants({ variant, size, className }))} ref={setRef} data-multiline={multiline} {...props} />;
   },
 );
 Button.displayName = "Button";
