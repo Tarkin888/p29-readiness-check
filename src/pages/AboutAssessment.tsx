@@ -59,9 +59,10 @@ const AboutAssessment = () => {
               <li>External assurance over material controls is a decision for the board, not a Code requirement.</li>
               <li>The external auditor does not give an opinion on the Provision 29 statement.</li>
               <li>The FRC expects material cyber controls to be considered within Provision 29 reporting.</li>
+              <li>Reporting should be company-specific and explain how the assessment was done, what assurance the board obtained, where challenge was applied and how the conclusion was reached.</li>
             </ul>
             <p className="text-[15px] text-muted-foreground">
-              Sources: FRC Provision 29 Mythbusters (January, June and September 2026); FRC Annual Review of Corporate Governance Reporting (November 2026). Content last reviewed: 5 December 2026.
+              Sources: FRC Provision 29 Mythbusters (January, June and September 2026); FRC Annual Review of Corporate Governance Reporting (November 2026); FRC, Beyond the declaration (2 December 2026). Content last reviewed: 6 December 2026.
             </p>
           </section>
 
@@ -72,7 +73,7 @@ const AboutAssessment = () => {
               Assessment Methodology
             </h2>
             <p className="text-muted-foreground">
-              This assessment was developed by Zia Rezvi ACMA CGMA of Accelerated Growth Consulting Ltd, drawing on more than 35 years in audit, risk, controls and governance, including delivering a 16-month FTSE 100 material controls programme. It is aligned to the UK Corporate Governance Code 2024 and FRC guidance published up to November 2026. It evaluates your organisation across five governance domains:
+              This assessment was developed by Zia Rezvi ACMA CGMA of Accelerated Growth Consulting Ltd, drawing on more than 35 years in audit, risk, controls and governance, including delivering a 16-month FTSE 100 material controls programme. It is aligned to the UK Corporate Governance Code 2024 and FRC guidance published up to December 2026. It evaluates your organisation across five governance domains:
             </p>
             <div className="grid md:grid-cols-2 gap-4 mt-4">
               <div className="card-surface">
@@ -81,7 +82,7 @@ const AboutAssessment = () => {
               </div>
               <div className="card-surface">
                 <h3 className="text-[26px] font-medium mb-2">2. Material Controls Identification</h3>
-                <p className="text-[15px] text-muted-foreground">Definition, selection and approval of material controls, and their link to principal risks</p>
+                <p className="text-[15px] text-muted-foreground">Definition, selection, scope (including fraud, third-party and non-financial reporting) and approval of material controls, and their link to principal risks</p>
               </div>
               <div className="card-surface">
                 <h3 className="text-[26px] font-medium mb-2">3. Monitoring & Testing</h3>
@@ -89,7 +90,7 @@ const AboutAssessment = () => {
               </div>
               <div className="card-surface">
                 <h3 className="text-[26px] font-medium mb-2">4. Board Oversight</h3>
-                <p className="text-[15px] text-muted-foreground">Board reporting, understanding of the declaration and how the board reaches its conclusion</p>
+                <p className="text-[15px] text-muted-foreground">Board reporting, understanding of the declaration, how the board reaches its conclusion and how it will explain that conclusion in the annual report</p>
               </div>
               <div className="card-surface md:col-span-2">
                 <h3 className="text-[26px] font-medium mb-2">5. Audit Committee Engagement</h3>

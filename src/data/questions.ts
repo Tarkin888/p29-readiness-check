@@ -227,19 +227,19 @@ export const sections: Section[] = [
           },
           {
             "value": 1,
-            "label": "Manual linkage in spreadsheets"
+            "label": "Informal linkage, not kept up to date"
           },
           {
             "value": 2,
-            "label": "Documented linkage in the risk register"
+            "label": "Documented linkage, updated occasionally"
           },
           {
             "value": 3,
-            "label": "System-enabled linkage with workflow"
+            "label": "Documented linkage for every material control, reviewed when risks change"
           },
           {
             "value": 4,
-            "label": "System-enabled linkage with impact analysis and regular review"
+            "label": "Documented linkage for every material control, kept current, with the impact of control failures on principal risks assessed and reviewed regularly"
           }
         ]
       },
@@ -271,27 +271,27 @@ export const sections: Section[] = [
       },
       {
         "id": "q10",
-        "text": "Are your material controls documented in a centralised repository?",
+        "text": "Does your material controls population cover fraud risk, third-party and outsourced processes, and non-financial reporting?",
         "options": [
           {
             "value": 0,
-            "label": "No centralised documentation"
+            "label": "None of these areas has been considered"
           },
           {
             "value": 1,
-            "label": "Spreadsheet-based repository"
+            "label": "Considered informally, but not documented"
           },
           {
             "value": 2,
-            "label": "Shared drive with templates"
+            "label": "One or two of these areas covered"
           },
           {
             "value": 3,
-            "label": "Basic GRC system"
+            "label": "All three areas assessed, with material controls included where the risk warrants it"
           },
           {
             "value": 4,
-            "label": "Advanced GRC platform with workflow automation"
+            "label": "All three areas assessed against principal risks, with the rationale for including or excluding controls documented and reviewed"
           }
         ]
       }
@@ -366,19 +366,19 @@ export const sections: Section[] = [
           },
           {
             "value": 1,
-            "label": "Email-based evidence collection"
+            "label": "Evidence gathered only when requested"
           },
           {
             "value": 2,
-            "label": "Shared folders or SharePoint"
+            "label": "Evidence stored centrally, but not consistently linked to each control"
           },
           {
             "value": 3,
-            "label": "GRC system with an evidence repository"
+            "label": "Evidence linked to each material control and test in a single maintained record"
           },
           {
             "value": 4,
-            "label": "Evidence captured within the workflow, with a full audit trail"
+            "label": "Evidence captured as controls operate and are tested, linked to each material control, with a full audit trail"
           }
         ]
       },
@@ -410,7 +410,7 @@ export const sections: Section[] = [
       },
       {
         "id": "q15",
-        "text": "How quickly can you produce a current status report on material controls for the Audit Committee?",
+        "text": "How quickly can you produce a current, reliable status report on material controls for the Audit Committee?",
         "options": [
           {
             "value": 0,
@@ -418,7 +418,7 @@ export const sections: Section[] = [
           },
           {
             "value": 1,
-            "label": "Within two weeks, compiled manually"
+            "label": "Within two weeks, compiled and reconciled by hand"
           },
           {
             "value": 2,
@@ -426,11 +426,11 @@ export const sections: Section[] = [
           },
           {
             "value": 3,
-            "label": "Within 48 hours"
+            "label": "Within a few days, from a maintained record"
           },
           {
             "value": 4,
-            "label": "On demand, from a single source of record"
+            "label": "On demand, from a single maintained source of record"
           }
         ]
       }
@@ -440,8 +440,8 @@ export const sections: Section[] = [
     "id": 4,
     "name": "Board Oversight",
     "route": "/assessment/section/4",
-    "whyThisMatters": "The declaration belongs to the board. The annual report should explain how the board reached its conclusion, including the processes, evidence and assurance sources it considered, and describe any material controls that were not effective.",
-    "source": "FRC Annual Review of Corporate Governance Reporting, November 2026",
+    "whyThisMatters": "The declaration belongs to the board. The annual report should explain how the board reached its conclusion, including the processes, evidence and assurance it considered and where challenge was applied, and describe any material controls that were not effective.",
+    "source": "FRC Annual Review of Corporate Governance Reporting, November 2026; FRC, Beyond the declaration, 2 December 2026",
     "questions": [
       {
         "id": "q16",
@@ -523,27 +523,27 @@ export const sections: Section[] = [
       },
       {
         "id": "q19",
-        "text": "Who presents material controls updates to the board?",
+        "text": "Could your board explain in the annual report how it reached its conclusion on material controls?",
         "options": [
           {
             "value": 0,
-            "label": "No presentations"
+            "label": "Not yet considered"
           },
           {
             "value": 1,
-            "label": "CFO presents ad hoc"
+            "label": "We would rely on general wording"
           },
           {
             "value": 2,
-            "label": "CFO presents quarterly"
+            "label": "We could describe the process, but not the assurance obtained or where challenge was applied"
           },
           {
             "value": 3,
-            "label": "CRO or Chief Audit Executive presents quarterly"
+            "label": "We could describe the process, the assurance from management, committees, internal audit and any external providers, and where challenge was applied"
           },
           {
             "value": 4,
-            "label": "A dedicated risk and controls lead presents, with executive sponsorship"
+            "label": "A company-specific draft has been prepared and reviewed, covering the process, assurance, challenge and how the conclusion was reached"
           }
         ]
       },
@@ -727,6 +727,19 @@ export const sanitiseSavedAnswers = (saved: unknown): Record<string, number> => 
     if (typeof value === 'number' && question.options.some(option => option.value === value)) {
       answers[question.id] = value;
     }
+  }
+  return answers;
+};
+
+
+export const QUESTION_SET_VERSION = '1.2';
+const REVISED_QUESTION_IDS = ['q8', 'q10', 'q13', 'q15', 'q19'];
+
+// Only revised questions need answering again when restoring an older question set.
+export const restoreVersionedAnswers = (saved: unknown, version: unknown): Record<string, number> => {
+  const answers = sanitiseSavedAnswers(saved);
+  if (version !== QUESTION_SET_VERSION) {
+    for (const id of REVISED_QUESTION_IDS) delete answers[id];
   }
   return answers;
 };

@@ -1,4 +1,7 @@
 # Content update
+- [x] Apply the five question revisions and selective saved-progress migration to question set 1.2.
+- [x] Update only the specified guidance, About, trust strip and shared results/PDF sources.
+- [x] Verify migration, retained profile and answers, updated guidance and unchanged scoring in tests and the assessment flow.
 - [x] Update results summary, next steps, priorities, calls to action and disclaimer without changing scores.
 - [x] Replace reporting dates with the year-end timeline and remove countdown logic.
 - [x] Verify maturity contrast, priority rules, timeline rules and results on desktop and mobile.

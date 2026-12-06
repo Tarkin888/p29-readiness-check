@@ -153,7 +153,7 @@ const Landing = () => {
               <span className="text-[15px] font-semibold">About 10 minutes</span>
             </div>
             <div className="px-5 py-3 bg-card rounded-[10px] border border-border flex items-center justify-center">
-              <span className="text-[15px] font-semibold">Aligned to the 2024 Code and FRC guidance (November 2026)</span>
+              <span className="text-[15px] font-semibold">Aligned to the 2024 Code and FRC guidance (December 2026)</span>
             </div>
             <div className="px-5 py-3 bg-card rounded-[10px] border border-border flex items-center justify-center">
               <span className="text-[15px] font-semibold">Developed by Zia Rezvi ACMA CGMA</span>

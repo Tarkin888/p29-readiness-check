@@ -97,7 +97,7 @@ const domainGuidance: Record<string, DomainGuidance> = {
   "Material Controls Identification": {
     "whyItMatters": "The board decides which controls are material. The FRC prescribes no definition or number; most companies it has engaged with identify between 30 and 50.",
     "build": "Agree a board-approved definition of a material control and derive the population from your principal risks across financial, operational, reporting and compliance controls.",
-    "strengthen": "Document the rationale for each material control, include material cyber controls, and have the population independently challenged before board approval.",
+    "strengthen": "Document the rationale for each material control, include material cyber, fraud, third-party and non-financial reporting controls where the risk warrants it, and have the population independently challenged before board approval.",
     "support": "Protecht's risk-control mapping can link each material control to the principal risks it addresses and keep the rationale in one place."
   },
   "Monitoring & Testing": {
@@ -109,7 +109,7 @@ const domainGuidance: Record<string, DomainGuidance> = {
   "Board Oversight": {
     "whyItMatters": "The annual report should explain how the board reached its conclusion, including the processes, evidence and assurance sources it considered.",
     "build": "Brief the board on the three elements of Provision 29 reporting and agree how committee work will be brought together to support the board's conclusion.",
-    "strengthen": "Run a mock declaration with consolidated evidence and a stand-back review, and agree how any ineffective material control would be reported.",
+    "strengthen": "Run a mock declaration with consolidated evidence and a stand-back review, draft a company-specific description of the assurance and challenge behind the conclusion, and agree how any ineffective material control would be reported.",
     "support": "Protecht's board-level reporting can bring control effectiveness, issues and remediation into one view for the board."
   },
   "Audit Committee Engagement": {

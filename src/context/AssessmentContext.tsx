@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
-import { sections, sanitiseSavedAnswers } from '@/data/questions';
+import { sections, restoreVersionedAnswers, QUESTION_SET_VERSION } from '@/data/questions';
 
 export interface CompanyProfile {
   companyName: string;
@@ -59,7 +59,7 @@ export const AssessmentProvider: React.FC<{ children: ReactNode }> = ({ children
       try {
         const parsed = JSON.parse(saved);
         if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return createInitialState();
-        const answers = sanitiseSavedAnswers(parsed.answers);
+        const answers = restoreVersionedAnswers(parsed.answers, parsed.questionSetVersion);
         const completedSections = sections
           .filter(section => Array.isArray(parsed.completedSections)
             && parsed.completedSections.includes(section.id)
@@ -84,7 +84,7 @@ export const AssessmentProvider: React.FC<{ children: ReactNode }> = ({ children
 
   useEffect(() => {
     if (state.companyProfile !== null || Object.keys(state.answers).length > 0) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...state, questionSetVersion: QUESTION_SET_VERSION }));
     } else {
       localStorage.removeItem(STORAGE_KEY);
     }

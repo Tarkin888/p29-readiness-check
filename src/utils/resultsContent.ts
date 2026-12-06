@@ -3,7 +3,7 @@ import type { getReportingTimeline } from '@/utils/reportingTimeline';
 
 export const NO_PRIORITY_GAPS_MESSAGE = 'No priority gaps identified. Focus on keeping your evidence current and sustaining the framework through each declaration cycle.';
 
-export const RESULTS_DISCLAIMER_AND_SOURCES = 'This self-assessment is for guidance only. It is not legal advice and does not confirm compliance with the UK Corporate Governance Code. Sources: UK Corporate Governance Code 2024; FRC Provision 29 Mythbusters (January, June and September 2026); FRC Annual Review of Corporate Governance Reporting (November 2026).';
+export const RESULTS_DISCLAIMER_AND_SOURCES = 'This self-assessment is for guidance only. It is not legal advice and does not confirm compliance with the UK Corporate Governance Code. Sources: UK Corporate Governance Code 2024; FRC Provision 29 Mythbusters (January, June and September 2026); FRC Annual Review of Corporate Governance Reporting (November 2026); FRC, Beyond the declaration (December 2026).';
 
 export const getReportingTimelineMessages = (
   timeline: ReturnType<typeof getReportingTimeline>,
