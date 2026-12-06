@@ -171,7 +171,7 @@ const AboutAssessment = () => {
             <h3 className="text-[26px] font-medium mb-4">Ready to assess your Provision 29 readiness?</h3>
             <Button 
               size="lg"
-              onClick={() => navigate('/assessment/profile')}
+              onClick={() => navigate('/assessment/section/1')}
               className="w-full sm:w-auto"
             >
               Start Assessment

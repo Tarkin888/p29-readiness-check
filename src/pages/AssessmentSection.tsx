@@ -28,7 +28,7 @@ const AssessmentSection = () => {
   
   const handlePrevious = () => {
     if (sectionNumber === 1) {
-      navigate('/assessment/profile');
+      navigate('/');
     } else {
       navigate(`/assessment/section/${sectionNumber - 1}`);
     }
@@ -39,7 +39,7 @@ const AssessmentSection = () => {
       markSectionComplete(sectionNumber);
       
       if (sectionNumber === 5) {
-        navigate('/results');
+        navigate('/assessment/profile');
       } else {
         navigate(`/assessment/section/${sectionNumber + 1}`);
       }
@@ -110,7 +110,7 @@ const AssessmentSection = () => {
             size="lg"
             className="w-full sm:w-auto"
           >
-            <span>{sectionNumber === 5 ? 'View Results' : 'Next Section'}</span>
+            <span>Next Section</span>
             <ArrowRight className="w-5 h-5 shrink-0" aria-hidden="true" />
           </Button>
         </div>

@@ -16,7 +16,7 @@ const Landing = () => {
   const handleConfirmStartNew = () => {
     clearAssessment();
     setShowClearDialog(false);
-    navigate('/assessment/profile');
+    navigate('/assessment/section/1');
   };
 
   return (
@@ -95,7 +95,7 @@ const Landing = () => {
             ) : (
               <Button 
                 size="lg" 
-                onClick={() => navigate('/assessment/profile')}
+                onClick={() => navigate('/assessment/section/1')}
                 className="w-full sm:w-auto text-base transition-colors"
               >
                 <span>Start Free Assessment</span>

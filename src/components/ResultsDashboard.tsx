@@ -17,6 +17,7 @@ interface ResultsDashboardProps {
   priorityGaps: DomainScore[];
   timeline: ReturnType<typeof getReportingTimeline>;
   alertBanner?: ReactNode;
+  timelineDetailsLink?: ReactNode;
   actions: ReactNode;
 }
 
@@ -27,6 +28,7 @@ export const ResultsDashboard = ({
   priorityGaps,
   timeline,
   alertBanner,
+  timelineDetailsLink,
   actions,
 }: ResultsDashboardProps) => {
   const timelineMessages = getReportingTimelineMessages(timeline);
@@ -137,6 +139,7 @@ export const ResultsDashboard = ({
                   {message}
                 </p>
               ))}
+              {timelineDetailsLink}
             </div>
           </div>
         </section>

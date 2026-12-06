@@ -45,7 +45,7 @@ const DemoResults = () => {
               asChild
               className="w-full sm:w-auto text-base"
             >
-              <Link to="/">
+              <Link to="/assessment/section/1">
                 <span>Start your own assessment</span>
                 <ArrowRight className="w-5 h-5 shrink-0" aria-hidden="true" />
               </Link>

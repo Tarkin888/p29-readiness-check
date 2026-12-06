@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { useAssessment } from '@/context/AssessmentContext';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -7,6 +7,11 @@ import { Label } from '@/components/ui/label';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { ArrowRight } from 'lucide-react';
+import { CircularProgress } from '@/components/CircularProgress';
+import { sections } from '@/data/questions';
+import { getMaturityLevel } from '@/utils/scoring';
+import { buildLeadPayload, getFirstIncompleteSection, getProfileValidationErrors, LEAD_SUBMISSION_KEY, shouldSubmitLead } from '@/utils/leadSubmission';
+import { supabase } from '@/integrations/supabase/client';
 
 const financialYearEndMonths = [
   'January', 'February', 'March', 'April', 'May', 'June',
@@ -15,7 +20,11 @@ const financialYearEndMonths = [
 
 const CompanyProfile = () => {
   const navigate = useNavigate();
-  const { state, setCompanyProfile } = useAssessment();
+  const { state, setCompanyProfile, getTotalScore, getSectionScore } = useAssessment();
+  const percentage = getTotalScore();
+  const maturity = getMaturityLevel(percentage);
+  const firstIncompleteSection = getFirstIncompleteSection(state.answers);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const [formData, setFormData] = useState({
     companyName: state.companyProfile?.companyName || '',
@@ -36,52 +45,75 @@ const CompanyProfile = () => {
   };
 
   const validate = () => {
-    const newErrors: Record<string, string> = {};
-
-    if (!formData.companyName || formData.companyName.trim().length < 3) {
-      newErrors.companyName = 'Company name must be at least 3 characters';
-    }
-    if (!formData.industry) {
-      newErrors.industry = 'Please select an industry';
-    }
-    if (!formData.companySize) {
-      newErrors.companySize = 'Please select company size';
-    }
-    if (!formData.financialYearEnd) {
-      newErrors.financialYearEnd = 'Please select your financial year-end';
-    }
-    if (!formData.currentMaturity) {
-      newErrors.currentMaturity = 'Please select current maturity level';
-    }
-    if (!formData.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
-      newErrors.email = 'Please enter a valid email address';
-    }
-
+    const newErrors = getProfileValidationErrors(formData);
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (validate()) {
-      setCompanyProfile({
+    if (isSubmitting || firstIncompleteSection !== null || !validate()) return;
+    setIsSubmitting(true);
+    const profile = {
         ...formData,
         companyName: formData.companyName.trim(),
         jobTitle: formData.jobTitle.trim(),
         email: formData.email.trim(),
         phone: formData.phone.trim(),
-      });
-      navigate('/assessment/section/1');
+    };
+    setCompanyProfile(profile);
+    let submissionFailed = false;
+    if (shouldSubmitLead(state.answers, state.assessmentId, localStorage.getItem(LEAD_SUBMISSION_KEY))) {
+      // Claim this assessment before sending, including when delivery fails.
+      localStorage.setItem(LEAD_SUBMISSION_KEY, state.assessmentId);
+      try {
+        const sectionScores = sections.map(section => ({
+          name: section.name,
+          score: getSectionScore(section.id),
+          percentage: Math.round((getSectionScore(section.id) / 20) * 100),
+        }));
+        const payload = buildLeadPayload({ ...state, companyProfile: profile }, percentage, maturity.name, sectionScores);
+        const { error } = await supabase.functions.invoke('submit-lead', { body: payload });
+        submissionFailed = Boolean(error);
+      } catch {
+        submissionFailed = true;
+      }
     }
+    navigate('/results', { state: { submissionFailed } });
   };
+
+  if (firstIncompleteSection !== null) {
+    return <Navigate to={`/assessment/section/${firstIncompleteSection}`} replace />;
+  }
 
   return (
     <div className="min-h-screen bg-background py-12 px-6">
       <div className="container mx-auto max-w-3xl">
+        <section className="mb-12" aria-labelledby="score-preview-heading">
+          <h1 id="score-preview-heading" className="text-4xl font-medium mb-8 text-center">Your Provision 29 readiness score</h1>
+          <div className="flex justify-center mb-8">
+            <CircularProgress
+              percentage={percentage}
+              size={200}
+              color={maturity.color}
+              maturityLevel={maturity.name}
+              description={maturity.badgeDescription}
+              textColorClass={maturity.textColor}
+              badgeClass={maturity.badgeClass}
+            />
+          </div>
+          <p className="text-base mb-4">Enter your details below to unlock your full results:</p>
+          <ul className="list-disc pl-6 space-y-2 text-base text-muted-foreground">
+            <li>Your score for each of the five domains</li>
+            <li>Your priority areas, with why each matters and the recommended next step</li>
+            <li>Your Provision 29 reporting timeline, based on your year-end</li>
+            <li>A downloadable PDF of your results</li>
+          </ul>
+        </section>
         <div className="card-surface">
-          <h1 className="text-4xl font-medium mb-2">Company Profile</h1>
+          <h2 className="text-4xl font-medium mb-2">Unlock your full results</h2>
           <p className="text-muted-foreground mb-8">
-            Tell us about your organisation to customise your assessment
+            Tell us about your organisation so we can tailor your results.
           </p>
 
           <form onSubmit={handleSubmit} noValidate className="space-y-6">
@@ -273,10 +305,12 @@ const CompanyProfile = () => {
             <div className="flex justify-end pt-4">
               <Button
                 type="submit"
+                disabled={isSubmitting}
+                aria-busy={isSubmitting}
                 size="lg"
                 className="w-full sm:w-auto"
               >
-                <span>Begin Assessment</span>
+                <span>See my full results</span>
                 <ArrowRight className="w-5 h-5 shrink-0" aria-hidden="true" />
               </Button>
             </div>

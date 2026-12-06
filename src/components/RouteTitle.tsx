@@ -6,7 +6,7 @@ const TITLE_SUFFIX = ' | Provision 29 Readiness Assessment';
 
 export const getRouteTitle = (pathname: string): string => {
   if (pathname === '/') return `Home${TITLE_SUFFIX}`;
-  if (pathname === '/assessment/profile') return `Company Profile${TITLE_SUFFIX}`;
+  if (pathname === '/assessment/profile') return `Your Score${TITLE_SUFFIX}`;
   if (pathname === '/results') return `Results${TITLE_SUFFIX}`;
   if (pathname === '/demo-results') return `Demo Results${TITLE_SUFFIX}`;
   if (pathname === '/privacy-policy') return `Privacy Policy${TITLE_SUFFIX}`;

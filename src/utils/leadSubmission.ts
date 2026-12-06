@@ -1,8 +1,26 @@
-import type { AssessmentState } from '../context/AssessmentContext';
+import type { AssessmentState, CompanyProfile } from '../context/AssessmentContext';
 import { sections } from '../data/questions';
 import type { DomainScore } from './scoring';
 
 export const LEAD_SUBMISSION_KEY = 'p29_lead_submitted_assessment_id';
+
+export const getProfileValidationErrors = (profile: CompanyProfile): Record<string, string> => {
+  const errors: Record<string, string> = {};
+  if (typeof profile.companyName !== 'string' || profile.companyName.trim().length < 3) {
+    errors.companyName = 'Company name must be at least 3 characters';
+  }
+  if (!profile.industry) errors.industry = 'Please select an industry';
+  if (!profile.companySize) errors.companySize = 'Please select company size';
+  if (!profile.financialYearEnd) errors.financialYearEnd = 'Please select your financial year-end';
+  if (!profile.currentMaturity) errors.currentMaturity = 'Please select current maturity level';
+  if (typeof profile.email !== 'string' || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(profile.email.trim())) {
+    errors.email = 'Please enter a valid email address';
+  }
+  return errors;
+};
+
+export const hasValidProfile = (profile: CompanyProfile | null): profile is CompanyProfile =>
+  profile !== null && Object.keys(getProfileValidationErrors(profile)).length === 0;
 
 export const hasCompletedAssessment = (answers: AssessmentState['answers']): boolean =>
   sections.every(section => section.questions.every(question => answers[question.id] !== undefined));
@@ -15,17 +33,15 @@ export const getFirstIncompleteSection = (answers: AssessmentState['answers']): 
 };
 
 export const getResumeDestination = (state: AssessmentState): string => {
-  if (!state.companyProfile) return '/assessment/profile';
-  if (hasCompletedAssessment(state.answers)) return '/results';
-  return `/assessment/section/${state.currentSection}`;
+  const firstIncompleteSection = getFirstIncompleteSection(state.answers);
+  if (firstIncompleteSection !== null) return `/assessment/section/${firstIncompleteSection}`;
+  return hasValidProfile(state.companyProfile) ? '/results' : '/assessment/profile';
 };
 
 export const getDemoReturnDestination = (state: AssessmentState): string => {
   const hasSavedProgress = state.companyProfile !== null || Object.keys(state.answers).length > 0;
   if (!hasSavedProgress) return '/';
-  if (hasCompletedAssessment(state.answers)) return '/results';
-  const firstIncompleteSection = getFirstIncompleteSection(state.answers);
-  return firstIncompleteSection !== null ? `/assessment/section/${firstIncompleteSection}` : '/results';
+  return getResumeDestination(state);
 };
 
 export const shouldSubmitLead = (

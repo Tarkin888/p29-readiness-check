@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { Navigate } from 'react-router-dom';
+import { useState } from 'react';
+import { Link, Navigate, useLocation } from 'react-router-dom';
 import { useAssessment } from '@/context/AssessmentContext';
 import { sections } from '@/data/questions';
 import { Button } from '@/components/ui/button';
@@ -7,17 +7,15 @@ import { ResultsDashboard } from '@/components/ResultsDashboard';
 import { getMaturityLevel, getPriorityGaps } from '@/utils/scoring';
 import { getReportingTimeline } from '@/utils/reportingTimeline';
 import {
-  buildLeadPayload,
   getFirstIncompleteSection,
-  LEAD_SUBMISSION_KEY,
-  shouldSubmitLead,
+  hasValidProfile,
 } from '@/utils/leadSubmission';
-import { supabase } from '@/integrations/supabase/client';
 import { Download, Calendar, ExternalLink, Mail } from 'lucide-react';
 
 const Results = () => {
   const { state, getTotalScore, getSectionScore } = useAssessment();
-  const [submissionFailed, setSubmissionFailed] = useState(false);
+  const location = useLocation();
+  const submissionFailed = location.state?.submissionFailed === true;
   const [isPreparingPdf, setIsPreparingPdf] = useState(false);
   const [pdfFailed, setPdfFailed] = useState(false);
 
@@ -31,29 +29,6 @@ const Results = () => {
   const priorityGaps = getPriorityGaps(sectionScores);
   const timeline = getReportingTimeline(state.companyProfile?.financialYearEnd);
   const firstIncompleteSection = getFirstIncompleteSection(state.answers);
-
-  useEffect(() => {
-    if (!state.companyProfile || !shouldSubmitLead(
-      state.answers,
-      state.assessmentId,
-      localStorage.getItem(LEAD_SUBMISSION_KEY),
-    )) return;
-
-    localStorage.setItem(LEAD_SUBMISSION_KEY, state.assessmentId);
-
-    const submitLead = async () => {
-      try {
-        const payload = buildLeadPayload(state, percentage, maturity.name, sectionScores);
-        const { error } = await supabase.functions.invoke('submit-lead', { body: payload });
-        if (error) throw error;
-      } catch (error) {
-        console.error('Automatic lead submission failed:', error instanceof Error ? error.message : 'Unknown error');
-        setSubmissionFailed(true);
-      }
-    };
-
-    void submitLead();
-  }, [state, percentage, maturity.name, sectionScores]);
 
   const handleDownloadPdf = async () => {
     if (!state.companyProfile) return;
@@ -77,10 +52,10 @@ const Results = () => {
     }
   };
 
-  if (!state.companyProfile) return <Navigate to="/assessment/profile" replace />;
   if (firstIncompleteSection !== null) {
     return <Navigate to={`/assessment/section/${firstIncompleteSection}`} replace />;
   }
+  if (!hasValidProfile(state.companyProfile)) return <Navigate to="/assessment/profile" replace />;
 
   return (
     <div className="min-h-screen bg-background">
@@ -90,6 +65,7 @@ const Results = () => {
         sectionScores={sectionScores}
         priorityGaps={priorityGaps}
         timeline={timeline}
+        timelineDetailsLink={<Link to="/assessment/profile" className="text-link text-base">Edit your details</Link>}
         alertBanner={
           submissionFailed ? (
             <p role="alert" className="mb-10 rounded-[10px] border border-maturity-developing bg-maturity-developing-tint p-4 text-base text-foreground">

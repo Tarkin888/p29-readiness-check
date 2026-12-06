@@ -8,6 +8,8 @@ import {
   getFirstIncompleteSection,
   getResumeDestination,
   hasCompletedAssessment,
+  hasValidProfile,
+  getProfileValidationErrors,
   shouldSubmitLead,
 } from './leadSubmission';
 import type { AssessmentState } from '../context/AssessmentContext';
@@ -52,19 +54,23 @@ test('first incomplete section identifies the earliest section with a missing an
   assert.equal(getFirstIncompleteSection(allAnswers), null);
 });
 
-test('resume destination goes to results when complete and profile or current section otherwise', () => {
+test('resume goes to the earliest unanswered section, then details or full results', () => {
   assert.equal(getResumeDestination(state), '/results');
   assert.equal(getResumeDestination({ ...state, companyProfile: null }), '/assessment/profile');
   const incompleteAnswers = { ...allAnswers };
   delete incompleteAnswers.q25;
   assert.equal(
     getResumeDestination({ ...state, answers: incompleteAnswers, currentSection: 3 }),
-    '/assessment/section/3',
+    '/assessment/section/5',
   );
+  assert.equal(getResumeDestination({ ...state, companyProfile: null, answers: { q1: 3 }, currentSection: 5 }), '/assessment/section/1');
+  assert.equal(getResumeDestination({ ...state, answers: {}, currentSection: 5 }), '/assessment/section/1');
+  assert.equal(getResumeDestination({ ...state, companyProfile: { ...state.companyProfile, email: 'invalid' } as NonNullable<AssessmentState['companyProfile']> }), '/assessment/profile');
 });
 
 test('demo return destination goes to results when complete, first incomplete section in progress, and home with no progress', () => {
   assert.equal(getDemoReturnDestination(state), '/results');
+  assert.equal(getDemoReturnDestination({ ...state, companyProfile: null }), '/assessment/profile');
   assert.equal(
     getDemoReturnDestination({ ...state, companyProfile: null, answers: {}, currentSection: 1, completedSections: [] }),
     '/',
@@ -79,6 +85,32 @@ test('demo return destination goes to results when complete, first incomplete se
     getDemoReturnDestination({ ...state, answers: {}, currentSection: 1, completedSections: [] }),
     '/assessment/section/1',
   );
+});
+
+test('full results require all existing required profile fields, including year-end and a valid email', () => {
+  const profile = state.companyProfile;
+  assert.ok(profile);
+  assert.equal(hasValidProfile(null), false);
+  assert.equal(hasValidProfile(profile), true);
+  for (const field of ['companyName', 'industry', 'companySize', 'financialYearEnd', 'currentMaturity', 'email']) {
+    assert.equal(hasValidProfile({ ...profile, [field]: '' }), false, field);
+  }
+  assert.equal(hasValidProfile({ ...profile, companyName: 'AB' }), false);
+  assert.equal(hasValidProfile({ ...profile, email: 'name@domain' }), false);
+  assert.deepEqual(Object.keys(getProfileValidationErrors({ ...profile, financialYearEnd: '' })), ['financialYearEnd']);
+});
+
+test('optional fields and unticked contact consent do not prevent unlocking results', () => {
+  const profile = state.companyProfile;
+  assert.ok(profile);
+  assert.equal(hasValidProfile({ ...profile, jobTitle: '', phone: '', contactConsent: false }), true);
+});
+
+test('saving edited details after submission does not permit a second lead', () => {
+  assert.equal(shouldSubmitLead(allAnswers, state.assessmentId, state.assessmentId), false);
+  const edited = { ...state, companyProfile: { ...state.companyProfile, financialYearEnd: 'December' } as NonNullable<AssessmentState['companyProfile']> };
+  assert.equal(buildLeadPayload(edited, 75, 'Managed', sectionScores).financial_year_end, 'December');
+  assert.equal(shouldSubmitLead(edited.answers, edited.assessmentId, state.assessmentId), false);
 });
 
 test('refreshing results does not resubmit the same assessment', () => {

@@ -1,4 +1,7 @@
 # Content update
+- [x] Move details after the 25 answers, with a score preview and one-time form submission.
+- [x] Update answer-first navigation, guards, edit-details link, privacy copy and profile page title.
+- [x] Verify full anonymous-to-results flow, saved progress, validation, failure handling and no duplicate submissions.
 - [x] Apply the five question revisions and selective saved-progress migration to question set 1.2.
 - [x] Update only the specified guidance, About, trust strip and shared results/PDF sources.
 - [x] Verify migration, retained profile and answers, updated guidance and unchanged scoring in tests and the assessment flow.

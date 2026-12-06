@@ -2,6 +2,7 @@ import { CheckCircle2 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useAssessment } from '@/context/AssessmentContext';
 import { sections } from '@/data/questions';
+import { Button } from '@/components/ui/button';
 
 export const ProgressBar = () => {
   const navigate = useNavigate();
@@ -11,8 +12,8 @@ export const ProgressBar = () => {
 
   // Check if a section is accessible (started or completed, or previous sections are complete)
   const isSectionAccessible = (sectionId: number): boolean => {
-    // Section 1 is always accessible if profile is complete
-    if (sectionId === 1) return !!state.companyProfile;
+    // Section 1 is available before any details are entered.
+    if (sectionId === 1) return true;
     
     // Section is accessible if it's complete, current, or all previous sections are complete
     if (state.completedSections.includes(sectionId)) return true;
@@ -23,10 +24,6 @@ export const ProgressBar = () => {
       if (!state.completedSections.includes(i)) return false;
     }
     return true;
-  };
-
-  const handleProfileClick = () => {
-    navigate('/assessment/profile');
   };
 
   const handleSectionClick = (sectionId: number) => {
@@ -54,16 +51,6 @@ export const ProgressBar = () => {
 
         {/* Section Indicators */}
         <div className="flex items-center gap-2 mt-4 flex-wrap">
-          <button
-            onClick={handleProfileClick}
-            className="rounded-sm px-1 py-1 text-[13px] font-medium text-accent underline underline-offset-4 hover:text-accent-hover transition-colors cursor-pointer mr-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-          >
-            Profile
-          </button>
-          {state.companyProfile && (
-            <CheckCircle2 className="w-4 h-4 text-maturity-managed-accessible" aria-hidden="true" />
-          )}
-          
           {sections.map((section) => {
             const isComplete = state.completedSections.includes(section.id);
             const isCurrent = state.currentSection === section.id;
@@ -71,11 +58,12 @@ export const ProgressBar = () => {
             
             return (
               <div key={section.id} className="flex items-center gap-2">
-                <span className="text-muted-foreground text-[13px]">|</span>
-                <button
+                {section.id > 1 && <span className="text-muted-foreground text-[13px]">|</span>}
+                <Button
+                  variant="link"
                   onClick={() => handleSectionClick(section.id)}
                   disabled={!isAccessible}
-                  className={`rounded-sm px-1 py-1 text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
+                  className={`h-auto rounded-sm px-1 py-1 text-[13px] font-medium no-underline transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
                     isCurrent ? 'text-accent font-semibold underline underline-offset-4 cursor-pointer' :
                     isComplete ? 'text-foreground hover:text-accent hover:underline cursor-pointer' :
                     isAccessible ? 'text-foreground hover:text-accent hover:underline cursor-pointer' :
@@ -83,7 +71,7 @@ export const ProgressBar = () => {
                   }`}
                 >
                   Section {section.id}
-                </button>
+                </Button>
                 {isComplete && (
                   <CheckCircle2 className="w-4 h-4 text-maturity-managed-accessible" aria-hidden="true" />
                 )}
