@@ -54,3 +54,9 @@
 - [x] Send the update email and consent-gated webhook only when consent changes from false to true.
 - [x] Add the edit-screen wording and exact Privacy Policy wording.
 - [x] Test update payloads, consent rules, failure handling and both profile screen states.
+
+# Landing page and independence update
+- [x] Add the new landing hero actions, difference cards, domain list, evidence band and Protecht checklist card.
+- [x] Share the revised footer across every route and add the independence wording to results and the PDF.
+- [x] Update metadata, edit-details title and the two Privacy Policy additions.
+- [x] Verify the landing layout, saved-progress actions, links, titles, PDF wording and mobile accessibility.

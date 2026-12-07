@@ -7,6 +7,7 @@ import { AssessmentProvider } from "./context/AssessmentContext";
 import { ScrollToTop } from "./components/ScrollToTop";
 import { RouteTitle } from "./components/RouteTitle";
 import { CoBrandHeader } from "./components/CoBrandHeader";
+import { SiteFooter } from "./components/SiteFooter";
 import Landing from "./pages/Landing";
 import CompanyProfile from "./pages/CompanyProfile";
 import AssessmentSection from "./pages/AssessmentSection";
@@ -38,6 +39,7 @@ const App = () => (
             <Route path="/about-assessment" element={<AboutAssessment />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
+          <SiteFooter />
         </BrowserRouter>
       </AssessmentProvider>
     </TooltipProvider>

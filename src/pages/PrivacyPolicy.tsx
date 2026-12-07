@@ -34,7 +34,7 @@ const PrivacyPolicy = () => {
           <section className="space-y-4">
             <h2 className="text-4xl font-medium">1. Who we are</h2>
             <p className="text-muted-foreground">
-              This assessment is provided by Accelerated Growth Consulting Ltd (Company No. 13287032), which is the data controller for the information you enter. Contact: <a href="mailto:zrezvi@gmail.com" className="text-link">zrezvi@gmail.com</a>.
+              This assessment is provided by Accelerated Growth Consulting Ltd (Company No. 13287032), which is the data controller for the information you enter. Protecht Group is not a controller of the information you enter in this assessment. Contact: <a href="mailto:zrezvi@gmail.com" className="text-link">zrezvi@gmail.com</a>.
             </p>
           </section>
 
@@ -68,7 +68,7 @@ const PrivacyPolicy = () => {
           <section className="space-y-4">
             <h2 className="text-4xl font-medium">5. Where your data is stored</h2>
             <p className="text-muted-foreground">
-              Your answers are saved in your browser as you go, so that you can resume. Apart from basic usage data (see section 2), nothing is sent to us until you submit your details to see your full results. A copy of your company profile is kept in your browser on this device until you clear it or start a new assessment. When you complete the assessment, your details and results are stored securely by our hosting provider (Lovable Cloud) and a notification is sent by our email provider (Resend).
+              Your answers are saved in your browser as you go, so that you can resume. Apart from basic usage data (see section 2), nothing is sent to us until you submit your details to see your full results. A copy of your company profile is kept in your browser on this device until you clear it or start a new assessment. When you complete the assessment, your details and results are stored securely by our hosting provider (Lovable Cloud) and a notification is sent by our email provider (Resend). If you later edit your details, the stored record is updated. We only send a new notification if you newly agree to be contacted.
             </p>
           </section>
 
