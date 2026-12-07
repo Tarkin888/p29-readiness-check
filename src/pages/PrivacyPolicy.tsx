@@ -68,7 +68,7 @@ const PrivacyPolicy = () => {
           <section className="space-y-4">
             <h2 className="text-4xl font-medium">5. Where your data is stored</h2>
             <p className="text-muted-foreground">
-              Your answers are saved in your browser as you go, so that you can resume. Nothing is sent to us until you submit your details to see your full results. A copy of your company profile is kept in your browser on this device until you clear it or start a new assessment. When you complete the assessment, your details and results are stored securely by our hosting provider (Lovable Cloud) and a notification is sent by our email provider (Resend).
+              Your answers are saved in your browser as you go, so that you can resume. Apart from basic usage data (see section 2), nothing is sent to us until you submit your details to see your full results. A copy of your company profile is kept in your browser on this device until you clear it or start a new assessment. When you complete the assessment, your details and results are stored securely by our hosting provider (Lovable Cloud) and a notification is sent by our email provider (Resend).
             </p>
           </section>
 

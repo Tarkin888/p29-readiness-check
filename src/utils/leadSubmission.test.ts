@@ -106,11 +106,13 @@ test('optional fields and unticked contact consent do not prevent unlocking resu
   assert.equal(hasValidProfile({ ...profile, jobTitle: '', phone: '', contactConsent: false }), true);
 });
 
-test('saving edited details after submission does not permit a second lead', () => {
+test('saving edited details reuses the assessment id and marks the submission as an update', () => {
   assert.equal(shouldSubmitLead(allAnswers, state.assessmentId, state.assessmentId), false);
   const edited = { ...state, companyProfile: { ...state.companyProfile, financialYearEnd: 'December' } as NonNullable<AssessmentState['companyProfile']> };
-  assert.equal(buildLeadPayload(edited, 75, 'Managed', sectionScores).financial_year_end, 'December');
-  assert.equal(shouldSubmitLead(edited.answers, edited.assessmentId, state.assessmentId), false);
+  const payload = buildLeadPayload(edited, 75, 'Managed', sectionScores, undefined, true);
+  assert.equal(payload.assessment_id, state.assessmentId);
+  assert.equal(payload.is_update, true);
+  assert.equal(payload.financial_year_end, 'December');
 });
 
 test('refreshing results does not resubmit the same assessment', () => {
@@ -127,6 +129,7 @@ test('the lead payload preserves the profile, consent and 75% score', () => {
   assert.equal(payload.job_title, 'Head of Risk');
   assert.equal(payload.contact_consent, true);
   assert.equal(payload.percentage, 75);
+  assert.equal(payload.is_update, false);
   assert.deepEqual([
     payload.risk_governance_score,
     payload.material_controls_score,

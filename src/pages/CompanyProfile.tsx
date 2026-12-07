@@ -24,6 +24,7 @@ const CompanyProfile = () => {
   const percentage = getTotalScore();
   const maturity = getMaturityLevel(percentage);
   const firstIncompleteSection = getFirstIncompleteSection(state.answers);
+  const isEditing = localStorage.getItem(LEAD_SUBMISSION_KEY) === state.assessmentId;
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const [formData, setFormData] = useState({
@@ -63,16 +64,26 @@ const CompanyProfile = () => {
     };
     setCompanyProfile(profile);
     let submissionFailed = false;
-    if (shouldSubmitLead(state.answers, state.assessmentId, localStorage.getItem(LEAD_SUBMISSION_KEY))) {
-      // Claim this assessment before sending, including when delivery fails.
-      localStorage.setItem(LEAD_SUBMISSION_KEY, state.assessmentId);
+    const submittedAssessmentId = localStorage.getItem(LEAD_SUBMISSION_KEY);
+    if (isEditing || shouldSubmitLead(state.answers, state.assessmentId, submittedAssessmentId)) {
+      if (!isEditing) {
+        // Claim this assessment before sending, including when delivery fails.
+        localStorage.setItem(LEAD_SUBMISSION_KEY, state.assessmentId);
+      }
       try {
         const sectionScores = sections.map(section => ({
           name: section.name,
           score: getSectionScore(section.id),
           percentage: Math.round((getSectionScore(section.id) / 20) * 100),
         }));
-        const payload = buildLeadPayload({ ...state, companyProfile: profile }, percentage, maturity.name, sectionScores);
+        const payload = buildLeadPayload(
+          { ...state, companyProfile: profile },
+          percentage,
+          maturity.name,
+          sectionScores,
+          undefined,
+          isEditing,
+        );
         const { error } = await supabase.functions.invoke('submit-lead', { body: payload });
         submissionFailed = Boolean(error);
       } catch {
@@ -89,32 +100,45 @@ const CompanyProfile = () => {
   return (
     <div className="min-h-screen bg-background py-12 px-6">
       <div className="container mx-auto max-w-3xl">
-        <section className="mb-12" aria-labelledby="score-preview-heading">
-          <h1 id="score-preview-heading" className="text-4xl font-medium mb-8 text-center">Your Provision 29 readiness score</h1>
-          <div className="flex justify-center mb-8">
-            <CircularProgress
-              percentage={percentage}
-              size={200}
-              color={maturity.color}
-              maturityLevel={maturity.name}
-              description={maturity.badgeDescription}
-              textColorClass={maturity.textColor}
-              badgeClass={maturity.badgeClass}
-            />
-          </div>
-          <p className="text-base mb-4">Enter your details below to unlock your full results:</p>
-          <ul className="list-disc pl-6 space-y-2 text-base text-muted-foreground">
-            <li>Your score for each of the five domains</li>
-            <li>Your priority areas, with why each matters and the recommended next step</li>
-            <li>Your Provision 29 reporting timeline, based on your year-end</li>
-            <li>A downloadable PDF of your results</li>
-          </ul>
-        </section>
+        {isEditing ? (
+          <Link to="/results" className="text-link text-base inline-block mb-8">Back to results</Link>
+        ) : (
+          <section className="mb-12" aria-labelledby="score-preview-heading">
+            <h1 id="score-preview-heading" className="text-4xl font-medium mb-8 text-center">Your Provision 29 readiness score</h1>
+            <div className="flex justify-center mb-8">
+              <CircularProgress
+                percentage={percentage}
+                size={200}
+                color={maturity.color}
+                maturityLevel={maturity.name}
+                description={maturity.badgeDescription}
+                textColorClass={maturity.textColor}
+                badgeClass={maturity.badgeClass}
+              />
+            </div>
+            <p className="text-base mb-4">Enter your details below to unlock your full results:</p>
+            <ul className="list-disc pl-6 space-y-2 text-base text-muted-foreground">
+              <li>Your score for each of the five domains</li>
+              <li>Your priority areas, with why each matters and the recommended next step</li>
+              <li>Your Provision 29 reporting timeline, based on your year-end</li>
+              <li>A downloadable PDF of your results</li>
+            </ul>
+          </section>
+        )}
         <div className="card-surface">
-          <h2 className="text-4xl font-medium mb-2">Unlock your full results</h2>
-          <p className="text-muted-foreground mb-8">
-            Tell us about your organisation so we can tailor your results.
-          </p>
+          {isEditing ? (
+            <>
+              <h1 className="text-4xl font-medium mb-2">Update your details</h1>
+              <p className="text-muted-foreground mb-8">Changes will update your results and the reporting timeline.</p>
+            </>
+          ) : (
+            <>
+              <h2 className="text-4xl font-medium mb-2">Unlock your full results</h2>
+              <p className="text-muted-foreground mb-8">
+                Tell us about your organisation so we can tailor your results.
+              </p>
+            </>
+          )}
 
           <form onSubmit={handleSubmit} noValidate className="space-y-6">
             <div className="grid md:grid-cols-2 gap-6">
@@ -310,7 +334,7 @@ const CompanyProfile = () => {
                 size="lg"
                 className="w-full sm:w-auto"
               >
-                <span>See my full results</span>
+                <span>{isEditing ? 'Save changes' : 'See my full results'}</span>
                 <ArrowRight className="w-5 h-5 shrink-0" aria-hidden="true" />
               </Button>
             </div>

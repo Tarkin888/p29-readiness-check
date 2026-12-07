@@ -56,12 +56,14 @@ export const buildLeadPayload = (
   maturityLevel: string,
   sectionScores: DomainScore[],
   completedAt = new Date().toISOString(),
+  isUpdate = false,
 ) => {
   const profile = state.companyProfile;
   if (!profile) throw new Error('A company profile is required');
 
   return {
     assessment_id: state.assessmentId,
+    is_update: isUpdate,
     company_name: profile.companyName.trim(),
     industry: profile.industry,
     company_size: profile.companySize,

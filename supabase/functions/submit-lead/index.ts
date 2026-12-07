@@ -1,6 +1,7 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 import { z } from 'npm:zod@3.25.76';
+import { getLeadDeliveryActions } from './leadRules.ts';
 
 const EMAIL_ADDRESSES = {
   from: 'Provision 29 Assessment <onboarding@resend.dev>',
@@ -14,6 +15,7 @@ const domainScore = z.number().int().min(0).max(20);
 
 const LeadSchema = z.object({
   assessment_id: z.string().uuid(),
+  is_update: z.boolean().optional().default(false),
   company_name: z.string().trim().min(3).max(200),
   industry: z.string().trim().min(1).max(100),
   company_size: z.string().trim().min(1).max(50),
@@ -94,46 +96,87 @@ Deno.serve(async (req) => {
     }
 
     const supabase = createClient(supabaseUrl, serviceRoleKey);
+    const { is_update: isUpdate, ...leadDetails } = parsed.data;
     const leadRecord = {
-      ...parsed.data,
-      job_title: parsed.data.job_title || null,
-      phone: parsed.data.phone || null,
+      ...leadDetails,
+      job_title: leadDetails.job_title || null,
+      phone: leadDetails.phone || null,
       partner_vendor: PARTNER_VENDOR,
       lead_source: LEAD_SOURCE,
     };
 
-    const { data: lead, error: storageError } = await supabase
-      .from('leads')
-      .upsert(leadRecord, { onConflict: 'assessment_id' })
-      .select()
-      .single();
+    let previousContactConsent = false;
+    let lead;
 
-    if (storageError) {
-      console.error('Lead storage failed:', storageError.message);
-      return jsonResponse({ success: false, error: 'The lead could not be stored' }, 500);
+    if (isUpdate) {
+      const { data: existingLead, error: lookupError } = await supabase
+        .from('leads')
+        .select('contact_consent')
+        .eq('assessment_id', leadRecord.assessment_id)
+        .maybeSingle();
+
+      if (lookupError) {
+        console.error('Existing lead lookup failed:', lookupError.message);
+        return jsonResponse({ success: false, error: 'The existing lead could not be checked' }, 500);
+      }
+      if (!existingLead) {
+        return jsonResponse({ success: false, error: 'No existing lead was found for this assessment' }, 404);
+      }
+
+      previousContactConsent = existingLead.contact_consent;
+      const { data: updatedLead, error: updateError } = await supabase
+        .from('leads')
+        .update(leadRecord)
+        .eq('assessment_id', leadRecord.assessment_id)
+        .select()
+        .single();
+
+      if (updateError) {
+        console.error('Lead update failed:', updateError.message);
+        return jsonResponse({ success: false, error: 'The lead could not be updated' }, 500);
+      }
+      lead = updatedLead;
+    } else {
+      const { data: newLead, error: storageError } = await supabase
+        .from('leads')
+        .upsert(leadRecord, { onConflict: 'assessment_id' })
+        .select()
+        .single();
+
+      if (storageError) {
+        console.error('Lead storage failed:', storageError.message);
+        return jsonResponse({ success: false, error: 'The lead could not be stored' }, 500);
+      }
+      lead = newLead;
     }
 
-    const emailResponse = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${resendApiKey}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        from: EMAIL_ADDRESSES.from,
-        to: [EMAIL_ADDRESSES.to],
-        subject: `New Provision 29 assessment lead - ${lead.company_name} (${lead.percentage}%, ${lead.maturity_level})`,
-        html: `<p>A new Provision 29 assessment lead has been submitted.</p>${leadEmailTable(lead)}`,
-      }),
-    });
+    const deliveryActions = getLeadDeliveryActions(isUpdate, previousContactConsent, lead.contact_consent);
 
-    if (!emailResponse.ok) {
-      console.error('Lead notification email failed with status:', emailResponse.status);
-      return jsonResponse({ success: false, stored: true, error: 'The lead was stored, but the notification email could not be sent' }, 502);
+    if (deliveryActions.email) {
+      const emailResponse = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${resendApiKey}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          from: EMAIL_ADDRESSES.from,
+          to: [EMAIL_ADDRESSES.to],
+          subject: isUpdate
+            ? `Updated Provision 29 assessment lead - consent given - ${lead.company_name}`
+            : `New Provision 29 assessment lead - ${lead.company_name} (${lead.percentage}%, ${lead.maturity_level})`,
+          html: `<p>A new Provision 29 assessment lead has been submitted.</p>${leadEmailTable(lead)}`,
+        }),
+      });
+
+      if (!emailResponse.ok) {
+        console.error('Lead notification email failed with status:', emailResponse.status);
+        return jsonResponse({ success: false, stored: true, error: 'The lead was stored, but the notification email could not be sent' }, 502);
+      }
     }
 
     const webhookUrl = Deno.env.get('LEAD_WEBHOOK_URL');
-    if (webhookUrl && lead.contact_consent) {
+    if (webhookUrl && deliveryActions.webhook) {
       const webhookResponse = await fetch(webhookUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

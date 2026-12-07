@@ -48,3 +48,9 @@
 - [x] Apply smaller corners only to wrapped button labels below 640px.
 - [x] Verify the applied styles, mobile wrapping and unchanged assessment behaviour.
 - [x] Keep Developing and Managed pill tints at 14 percent and darken only their text and matching borders to 4.5:1 or better.
+
+# Editable details and consent updates
+- [x] Resubmit edited details as an update without creating another lead or sending routine notifications.
+- [x] Send the update email and consent-gated webhook only when consent changes from false to true.
+- [x] Add the edit-screen wording and exact Privacy Policy wording.
+- [x] Test update payloads, consent rules, failure handling and both profile screen states.
