@@ -16,7 +16,7 @@ const AboutAssessment = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <div className="container mx-auto max-w-4xl py-12 px-6">
+      <div className="container mx-auto max-w-4xl py-12 px-4 sm:px-6">
         <Button 
           variant="ghost" 
           onClick={handleBack}

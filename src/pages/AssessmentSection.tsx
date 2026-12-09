@@ -56,7 +56,7 @@ const AssessmentSection = () => {
     <div className="min-h-screen bg-background">
       <ProgressBar />
       
-      <div className="container mx-auto max-w-4xl py-12 px-6">
+      <div className="container mx-auto max-w-4xl py-12 px-4 sm:px-6">
         <div className="mb-8">
           <div className="flex items-center justify-between mb-4">
             <div>

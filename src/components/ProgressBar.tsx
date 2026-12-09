@@ -34,7 +34,7 @@ export const ProgressBar = () => {
 
   return (
     <div className="sticky top-0 z-50 bg-background border-b shadow-sm">
-      <div className="container mx-auto px-6 py-4">
+      <div className="container mx-auto px-4 sm:px-6 py-4">
         <div className="flex items-center justify-between mb-3">
           <span className="text-[15px] font-semibold text-foreground">
             {answeredCount} of 25 questions complete | {percentage}%

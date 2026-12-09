@@ -98,8 +98,8 @@ const CompanyProfile = () => {
   }
 
   return (
-    <div className="min-h-screen bg-background py-12 px-6">
-      <div className="container mx-auto max-w-3xl">
+    <div className="min-h-screen bg-background py-12 px-4 sm:px-6">
+      <div className="container max-sm:px-0 mx-auto max-w-3xl">
         {isEditing ? (
           <Link to="/results" className="text-link text-base inline-block mb-8">Back to results</Link>
         ) : (

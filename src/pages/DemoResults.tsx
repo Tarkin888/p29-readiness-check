@@ -27,7 +27,7 @@ const DemoResults = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <div className="border border-border bg-demo-banner text-demo-banner-foreground py-3 px-6 text-center font-semibold">
+      <div className="border border-border bg-demo-banner text-demo-banner-foreground py-3 px-4 sm:px-6 text-center font-semibold">
         <AlertTriangle className="inline-block w-5 h-5 mr-2 -mt-1" aria-hidden="true" />
         Demo Results - Sample Data for Illustration Purposes Only
       </div>

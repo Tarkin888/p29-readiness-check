@@ -32,7 +32,7 @@ export const buildResultsPdf = (data: ResultsPdfData): jsPDF => {
   const companyLabel = data.companyName.trim();
   let y = margin;
 
-  doc.setProperties({ title: headerTitle, author: 'Protecht + Zia Rezvi' });
+  doc.setProperties({ title: headerTitle, author: 'Zia Rezvi' });
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(10);
   const headerCompanyLines = doc.splitTextToSize(companyLabel, contentWidth) as string[];
@@ -153,7 +153,7 @@ export const buildResultsPdf = (data: ResultsPdfData): jsPDF => {
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(10);
     doc.setTextColor(...darkText);
-    doc.text('Protecht + Zia Rezvi | zrezvi@gmail.com', margin, 287);
+    doc.text('Zia Rezvi | zrezvi@gmail.com', margin, 287);
     doc.text(`Page ${page} of ${pageCount}`, pageWidth - margin, 287, { align: 'right' });
   }
 

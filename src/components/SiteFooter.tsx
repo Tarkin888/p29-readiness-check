@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
 
 export const SiteFooter = () => (
-  <footer className="border-t border-border px-6 py-12">
-    <div className="container mx-auto max-w-6xl">
+  <footer className="border-t border-border px-4 sm:px-6 py-12">
+    <div className="container max-sm:px-0 mx-auto max-w-6xl">
       <div className="text-center">
         <p className="mb-4 text-lg font-semibold text-foreground">
           Provision 29 Readiness Assessment by Zia Rezvi, with Protecht platform insights

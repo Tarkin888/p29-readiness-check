@@ -16,7 +16,7 @@ const PrivacyPolicy = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <div className="container mx-auto max-w-4xl py-12 px-6">
+      <div className="container mx-auto max-w-4xl py-12 px-4 sm:px-6">
         <Button
           variant="ghost"
           onClick={handleBack}
@@ -29,12 +29,12 @@ const PrivacyPolicy = () => {
         <h1 className="text-4xl font-medium mb-8">Privacy Policy</h1>
 
         <div className="prose prose-slate max-w-none space-y-6">
-          <p className="text-lg text-muted-foreground">Last updated: 6 December 2026</p>
+          <p className="text-lg text-muted-foreground">Last updated: 7 December 2026</p>
 
           <section className="space-y-4">
             <h2 className="text-4xl font-medium">1. Who we are</h2>
             <p className="text-muted-foreground">
-              This assessment is provided by Accelerated Growth Consulting Ltd (Company No. 13287032), which is the data controller for the information you enter. Protecht Group is not a controller of the information you enter in this assessment. Contact: <a href="mailto:zrezvi@gmail.com" className="text-link">zrezvi@gmail.com</a>.
+              This assessment is provided by Accelerated Growth Consulting Ltd (Company No. 13287032), which is the data controller for the information you enter. Protecht Group does not receive the information you enter unless you tick the contact box (see section 6). Contact: <a href="mailto:zrezvi@gmail.com" className="text-link">zrezvi@gmail.com</a>.
             </p>
           </section>
 

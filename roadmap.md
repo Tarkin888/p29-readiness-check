@@ -60,3 +60,10 @@
 - [x] Share the revised footer across every route and add the independence wording to results and the PDF.
 - [x] Update metadata, edit-details title and the two Privacy Policy additions.
 - [x] Verify the landing layout, saved-progress actions, links, titles, PDF wording and mobile accessibility.
+
+# Targeted metadata, privacy and mobile fixes
+- [x] Update static preview titles and remove the former joint attribution text.
+- [x] Update Privacy Policy date and the specified sharing sentence.
+- [x] Match both landing primary actions and tailor the reassurance for saved progress.
+- [x] Reduce mobile section margins while retaining desktop spacing.
+- [x] Verify metadata, both visitor states, privacy text and mobile section widths.

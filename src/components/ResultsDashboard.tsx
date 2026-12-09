@@ -34,8 +34,8 @@ export const ResultsDashboard = ({
   const timelineMessages = getReportingTimelineMessages(timeline);
 
   return (
-    <div className="py-12 px-6">
-      <div className="container mx-auto max-w-6xl">
+    <div className="py-12 px-4 sm:px-6">
+      <div className="container max-sm:px-0 mx-auto max-w-6xl">
         <section className="text-center mb-16" aria-labelledby="results-heading">
           <h1 id="results-heading" className="text-4xl font-medium mb-8">
             Your Provision 29 Readiness Score

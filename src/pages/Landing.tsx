@@ -99,6 +99,9 @@ const Landing = () => {
   const [showClearDialog, setShowClearDialog] = useState(false);
   const hasExistingData = state.companyProfile !== null || Object.keys(state.answers).length > 0;
   const completionPercentage = getCompletionPercentage();
+  const primaryButtonLabel = hasExistingData
+    ? `Resume Assessment (${completionPercentage}% Complete)`
+    : 'Start Free Assessment';
 
   const handleConfirmStartNew = () => {
     clearAssessment();
@@ -112,8 +115,8 @@ const Landing = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <section className="bg-background py-20 px-6">
-        <div className="container mx-auto max-w-6xl">
+      <section className="bg-background py-20 px-4 sm:px-6">
+        <div className="container max-sm:px-0 mx-auto max-w-6xl">
           <div className="max-w-3xl mx-auto text-center">
             <div className="inline-flex items-center gap-2 rounded-[50px] bg-pastel-indigo px-4 py-2 text-foreground text-[15px] font-semibold mb-6">
               Provision 29 now in force - first declarations in 2027
@@ -132,10 +135,10 @@ const Landing = () => {
                 <div className="flex flex-col sm:flex-row gap-4 justify-center w-full sm:w-auto">
                   <Button
                     size="lg"
-                    onClick={() => navigate(getResumeDestination(state))}
+                    onClick={handleStart}
                     className="w-full sm:w-auto text-base transition-colors"
                   >
-                    <span>Resume Assessment ({completionPercentage}% Complete)</span>
+                    <span>{primaryButtonLabel}</span>
                     <ArrowRight className="w-5 h-5 shrink-0" aria-hidden="true" />
                   </Button>
                   <Button
@@ -186,10 +189,10 @@ const Landing = () => {
               <div className="flex flex-col sm:flex-row gap-4 justify-center w-full sm:w-auto">
                 <Button
                   size="lg"
-                  onClick={() => navigate('/assessment/section/1')}
+                  onClick={handleStart}
                   className="w-full sm:w-auto text-base transition-colors"
                 >
-                  <span>Start Free Assessment</span>
+                  <span>{primaryButtonLabel}</span>
                   <ArrowRight className="w-5 h-5 shrink-0" aria-hidden="true" />
                 </Button>
                 <Button size="lg" variant="outline" asChild className="w-full sm:w-auto text-base">
@@ -199,16 +202,20 @@ const Landing = () => {
             )}
 
             <p className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-2 text-[15px] text-muted-foreground">
-              <span>No sign-up needed to start</span>
-              <span className="hidden sm:inline" aria-hidden="true">|</span>
+              {!hasExistingData && (
+                <>
+                  <span>No sign-up needed to start</span>
+                  <span className="hidden sm:inline" aria-hidden="true">|</span>
+                </>
+              )}
               <span>Your answers stay in your browser until you choose to submit</span>
             </p>
           </div>
         </div>
       </section>
 
-      <section className="py-20 px-6" aria-labelledby="difference-heading">
-        <div className="container mx-auto max-w-6xl">
+      <section className="py-20 px-4 sm:px-6" aria-labelledby="difference-heading">
+        <div className="container max-sm:px-0 mx-auto max-w-6xl">
           <h2 id="difference-heading" className="text-4xl font-medium text-center mb-12">What makes this assessment different</h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {differences.map(({ icon: Icon, tile, heading, body }) => (
@@ -224,8 +231,8 @@ const Landing = () => {
         </div>
       </section>
 
-      <section className="py-20 px-6" aria-labelledby="discover-heading">
-        <div className="container mx-auto max-w-6xl">
+      <section className="py-20 px-4 sm:px-6" aria-labelledby="discover-heading">
+        <div className="container max-sm:px-0 mx-auto max-w-6xl">
           <h2 id="discover-heading" className="text-4xl font-medium text-center mb-12">What You Will Discover</h2>
 
           <div className="grid md:grid-cols-3 gap-8">
@@ -262,8 +269,8 @@ const Landing = () => {
         </div>
       </section>
 
-      <section className="py-20 px-6" aria-labelledby="coverage-heading">
-        <div className="container mx-auto max-w-6xl">
+      <section className="py-20 px-4 sm:px-6" aria-labelledby="coverage-heading">
+        <div className="container max-sm:px-0 mx-auto max-w-6xl">
           <div className="text-center mb-12">
             <h2 id="coverage-heading" className="text-4xl font-medium mb-4">What the assessment covers</h2>
             <p className="text-xl text-muted-foreground">25 questions across five governance domains.</p>
@@ -284,8 +291,8 @@ const Landing = () => {
         </div>
       </section>
 
-      <section className="bg-secondary py-20 px-6" aria-labelledby="evidence-heading">
-        <div className="container mx-auto max-w-6xl">
+      <section className="bg-secondary py-20 px-4 sm:px-6" aria-labelledby="evidence-heading">
+        <div className="container max-sm:px-0 mx-auto max-w-6xl">
           <h2 id="evidence-heading" className="sr-only">Provision 29 preparation evidence</h2>
           <div className="grid md:grid-cols-2 gap-10 md:gap-16">
             {evidence.map((item) => (
@@ -299,15 +306,15 @@ const Landing = () => {
           <div className="text-center mt-12">
             <h3 className="text-[26px] font-medium mb-6">Where does your board stand?</h3>
             <Button size="lg" onClick={handleStart} className="w-full sm:w-auto text-base">
-              <span>Start Free Assessment</span>
+              <span>{primaryButtonLabel}</span>
               <ArrowRight className="w-5 h-5 shrink-0" aria-hidden="true" />
             </Button>
           </div>
         </div>
       </section>
 
-      <section className="py-20 px-6" aria-labelledby="checklist-heading">
-        <div className="container mx-auto max-w-4xl">
+      <section className="py-20 px-4 sm:px-6" aria-labelledby="checklist-heading">
+        <div className="container max-sm:px-0 mx-auto max-w-4xl">
           <div className="card-surface text-center">
             <h2 id="checklist-heading" className="text-4xl font-medium mb-4">Using Protecht's Provision 29 checklist?</h2>
             <p className="text-muted-foreground mb-6">Take this assessment alongside it to get a scored view of where to focus first.</p>
@@ -325,8 +332,8 @@ const Landing = () => {
         </div>
       </section>
 
-      <section className="py-12 px-6 bg-secondary">
-        <div className="container mx-auto max-w-6xl">
+      <section className="py-12 px-4 sm:px-6 bg-secondary">
+        <div className="container max-sm:px-0 mx-auto max-w-6xl">
           <div className="flex flex-col sm:flex-row sm:flex-wrap lg:flex-nowrap justify-center items-stretch gap-4 lg:gap-6 text-center">
             <div className="px-5 py-3 bg-card rounded-[10px] border border-border flex items-center justify-center">
               <span className="text-[15px] font-semibold">About 10 minutes</span>
